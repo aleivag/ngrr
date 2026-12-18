@@ -1,0 +1,19 @@
+{
+  "name": "Europa",
+  "components": [
+    { "type": "Skreamer", "enabled": true,
+      "params": { "Drive": "18%", "Tone": "45%", "Volume": "75%" } },
+
+    { "type": "Hot Solo+", "enabled": true,
+      "params": { "Channel": 1, "Overdrive": "60%",
+                  "Bass": "50%", "Mid": "72%", "Treble": "40%", "Presence": "33%" } },
+
+    { "type": "Matched Cabinet Pro", "enabled": true, "template": "Hot Solo+" },
+
+    { "type": "Twin Delay", "enabled": true,
+      "params": { "Feedback L": "15%", "Feedback R": "15%", "Mix": "12%" } },
+
+    { "type": "Studio Reverb", "enabled": true,
+      "params": { "Mix": "20%", "Size": 0.56, "Predelay": 0.27, "Bright": 0.58, "Treble": 0.5, "Stereo": 1.0 } }
+  ]
+}

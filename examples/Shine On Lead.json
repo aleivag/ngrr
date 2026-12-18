@@ -1,0 +1,101 @@
+{
+  "name": "Shine On Lead",
+  "fixed": {
+    "Rack": {
+      "Limiter On/Off": 1,
+      "Master Volume": 0.52
+    }
+  },
+  "components": [
+    {
+      "type": "Tube Compressor",
+      "enabled": true,
+      "params": {
+        "Saturation": 0.59,
+        "Input": 0.285,
+        "Threshold": 0.6875,
+        "Ratio": 0.835,
+        "Attack": 0.24,
+        "Release": 0.122,
+        "Output": 0.667
+      }
+    },
+    {
+      "type": "Treble Booster",
+      "enabled": false,
+      "params": {
+        "Boost": 0.14,
+        "Bright": 0.82
+      }
+    },
+    {
+      "type": "Big Fuzz",
+      "enabled": true,
+      "params": {
+        "Sustain": "68%",
+        "Tone": "42%",
+        "Volume": "35%",
+        "Bass": 0.295,
+        "Treble": 0.5
+      }
+    },
+    {
+      "type": "High White",
+      "enabled": true,
+      "params": {
+        "Normal": "40%",
+        "Brilliant": "40%",
+        "Master": 1.0,
+        "Bass": "45%",
+        "Mid": "65%",
+        "Treble": "50%",
+        "Presence": "35%"
+      }
+    },
+    {
+      "type": "Matched Cabinet Pro",
+      "enabled": true,
+      "template": "High White"
+    },
+    {
+      "type": "Rotator",
+      "enabled": true,
+      "params": {
+        "Speed": 0,
+        "Mix": 0.235
+      }
+    },
+    {
+      "type": "Phaser Nine",
+      "enabled": false,
+      "params": {
+        "Rate": 0.31,
+        "Depth": 0.17
+      }
+    },
+    {
+      "type": "Tape Echo",
+      "enabled": true,
+      "params": {
+        "Sync": 1,
+        "Feedback": "38%",
+        "Echo Volume": "30%",
+        "Rev Volume": 0,
+        "Dropouts": 0,
+        "Noise": 0
+      }
+    },
+    {
+      "type": "Studio Reverb",
+      "enabled": true,
+      "params": {
+        "Mix": "22%",
+        "Size": 0.85,
+        "Predelay": 0.54,
+        "Bright": 0.5,
+        "Treble": 0.38,
+        "Stereo": 0.81
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "shine on you crazy diamond",
+  "fixed": {
+    "Rack": { "Limiter On/Off": 1, "Master Volume": 0.52 }
+  },
+  "components": [
+    { "type": "Tube Compressor", "enabled": true,
+      "params": { "Saturation": 0.59, "Input": 0.285, "Threshold": 0.6875, "Ratio": 0.835,
+                  "Attack": 0.24, "Release": 0.122, "Output": 0.667 } },
+
+    { "type": "Treble Booster", "enabled": true,
+      "params": { "Boost": 0.14, "Bright": 0.82 } },
+
+    { "type": "Big Fuzz", "enabled": false,
+      "params": { "Sustain": "58%", "Tone": "50%", "Bass": 0.295, "Treble": 0.5, "Volume": 0.30 } },
+
+    { "type": "High White", "enabled": true,
+      "params": { "Normal": 0.35, "Brilliant": 0.35, "Master": 1.0,
+                  "Bass": "45%", "Mid": "60%", "Treble": "55%", "Presence": "40%" } },
+
+    { "type": "Matched Cabinet Pro", "enabled": true,
+      "params": { "Cabinet": 5, "Volume": 0.615 } },
+
+    { "type": "Phaser Nine", "enabled": false,
+      "params": { "Rate": 0.31, "Depth": 0.17 } },
+
+    { "type": "Delay Man", "enabled": true,
+      "params": { "Time": 0.412, "Feedback": "28%", "Mix": "23%" } },
+
+    { "type": "Studio Reverb", "enabled": true,
+      "params": { "Mix": "18%", "Size": 0.78, "Predelay": 0.54 } }
+  ]
+}
