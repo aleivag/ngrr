@@ -1,0 +1,72 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "Solid EQ"
+id = "121000"
+category = "Equalizer"
+description = ""
+source = "Birds.ngrr"
+edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
+gr_version = "7.1.0"
+seen = 321
+xml = '''
+      <component id="121000" name="Solid EQ" uuid="lDob8LjmThOU6ZTbCOJpVA==">
+        <component-gui>
+          <view component-template-bank="Factory" component-template-name="INIT" stored-view-mode="1" view-mode="1" visible="true"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="17" static-automation="0">
+            <parameter id="Pwr" name="On/Off" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="H0" name="HF Gain" value="0.325000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="H1" name="HF Freq" value="0.705000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="H2" name="HF Bell" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="H3" name="HMF Gain" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="H4" name="HMF Freq" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="H5" name="HMF Q" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="L6" name="LMF Gain" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="L7" name="LMF Freq" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="L8" name="LMF Q" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="L9" name="LF Gain" value="0.385000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="L10" name="LF Freq" value="0.790000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="L11" name="LF Bell" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="H12" name="HP Freq" value="0.485000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="L13" name="LP Freq" value="0.005000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="M12" name="Mode" value="1.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="O14" name="Output" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+          </parameters>
+        </component-audio>
+      </component>
+'''

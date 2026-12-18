@@ -1,0 +1,40 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "Little Reflektor"
+id = "126000"
+category = "Reverb"
+description = ""
+source = "Transition Sweeper.ngrr"
+edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
+gr_version = "7.1.0"
+seen = 77
+xml = '''
+      <component id="126000" name="Little Reflektor" uuid="Sk/FwiWuSQavT09mHAjfsQ==">
+        <component-gui>
+          <view component-template-bank="Factory" component-template-name="INIT" stored-view-mode="1" view-mode="0" visible="true"/>
+        </component-gui>
+        <reflektorstomp irindex="6"/>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="6" static-automation="0">
+            <parameter id="Pwr" name="On/Off" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="W1" name="Mix" value="0.000000">
+              <base-parameters remote-max="0.750000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="D3" name="Decay" value="0.664430">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="L4" name="Low Cut" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="M6" name="Mute" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="I7" name="IR Selector" value="0.857143">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+          </parameters>
+        </component-audio>
+      </component>
+'''

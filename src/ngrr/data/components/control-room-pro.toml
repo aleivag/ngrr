@@ -1,0 +1,303 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "Control Room Pro"
+id = "119000"
+category = "Cabinets & Mics"
+description = ""
+source = "MS Drunk Bigfoot.ngrr"
+edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
+gr_version = "7.0.1"
+seen = 124
+xml = '''
+      <component id="119000" name="Control Room Pro" uuid="LWgGHn8DPUa2F4JieXqrhQ==">
+        <component-gui>
+          <view component-template-bank="GR5" component-template-name="INIT" stored-view-mode="2" view-mode="2" visible="true"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="94" static-automation="0">
+            <parameter id="Pwr" name="On/Off" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="v" name="Volume" value="0.954030">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="g1" name="Gain 1" value="0.468110">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="g2" name="Gain 2" value="0.505000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="g3" name="Gain 3" value="0.520000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="g4" name="Gain 4" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="g5" name="Gain 5" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="g6" name="Gain 6" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="g7" name="Gain 7" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="g8" name="Gain 8" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="p1" name="Pan 1" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="p2" name="Pan 2" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="p3" name="Pan 3" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="p4" name="Pan 4" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="p5" name="Pan 5" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="p6" name="Pan 6" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="p7" name="Pan 7" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="p8" name="Pan 8" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="m1" name="Mute 1" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="m2" name="Mute 2" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="m3" name="Mute 3" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="m4" name="Mute 4" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="m5" name="Mute 5" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="m6" name="Mute 6" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="m7" name="Mute 7" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="m8" name="Mute 8" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="s1" name="Solo 1" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="s2" name="Solo 2" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="s3" name="Solo 3" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="s4" name="Solo 4" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="s5" name="Solo 5" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="s6" name="Solo 6" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="s7" name="Solo 7" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="s8" name="Solo 8" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="pi1" name="Invert 1" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="pi2" name="Invert 2" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="pi3" name="Invert 3" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="pi4" name="Invert 4" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="pi5" name="Invert 5" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="pi6" name="Invert 6" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="pi7" name="Invert 7" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="pi8" name="Invert 8" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="ph1" name="Phase 1" value="0.580000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="ph2" name="Phase 2" value="0.780000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="ph3" name="Phase 3" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="ph4" name="Phase 4" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="ph5" name="Phase 5" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="ph6" name="Phase 6" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="ph7" name="Phase 7" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="ph8" name="Phase 8" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="r1" name="Room 1" value="0.445000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="r2" name="Room 2" value="0.005000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="r3" name="Room 3" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="r4" name="Room 4" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="r5" name="Room 5" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="r6" name="Room 6" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="r7" name="Room 7" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="r8" name="Room 8" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="rm1" name="Room Mute 1" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="rm2" name="Room Mute 2" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="rm3" name="Room Mute 3" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="rm4" name="Room Mute 4" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="rm5" name="Room Mute 5" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="rm6" name="Room Mute 6" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="rm7" name="Room Mute 7" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="rm8" name="Room Mute 8" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="st" name="Stereo" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="a" name="Air" value="0.320000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="b" name="Bass" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="t" name="Treble" value="0.449950">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Cab1" name="Cabinet 1" value="12">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Mic1" name="Mic 1" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MPos1" name="Mic Pos 1" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Cab2" name="Cabinet 2" value="4">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Mic2" name="Mic 2" value="3">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MPos2" name="Mic Pos 2" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Cab3" name="Cabinet 3" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Mic3" name="Mic 3" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MPos3" name="Mic Pos 3" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Cab4" name="Cabinet 4" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Mic4" name="Mic 4" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MPos4" name="Mic Pos 4" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Cab5" name="Cabinet 5" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Mic5" name="Mic 5" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MPos5" name="Mic Pos 5" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Cab6" name="Cabinet 6" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Mic6" name="Mic 6" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MPos6" name="Mic Pos 6" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Cab7" name="Cabinet 7" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Mic7" name="Mic 7" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MPos7" name="Mic Pos 7" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Cab8" name="Cabinet 8" value="12">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Mic8" name="Mic 8" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MPos8" name="Mic Pos 8" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+          </parameters>
+        </component-audio>
+      </component>
+'''

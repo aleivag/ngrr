@@ -1,0 +1,48 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "Cat"
+id = "42000"
+category = "Distortion"
+description = ""
+source = "PC Juicier More Juice.ngrr"
+edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
+gr_version = "6.1.1"
+seen = 32
+xml = '''
+      <component id="42000" name="Cat" uuid="rpVg21P0S0ahPwf9ajme3g==">
+        <component-gui>
+          <view component-template-bank="Factory" component-template-name="INIT" stored-view-mode="1" view-mode="0" visible="true"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="9" static-automation="0">
+            <parameter id="Pwr" name="On/Off" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="CASSt" name="Stereo" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="V" name="Volume" value="0.553770">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="D" name="Distortion" value="0.615770">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="F" name="Filter" value="0.414500">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="B" name="Bass" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Bl" name="Balls" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="T" name="Treble" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="O" name="Tone" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+          </parameters>
+        </component-audio>
+      </component>
+'''

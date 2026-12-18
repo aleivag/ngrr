@@ -1,0 +1,81 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "Raum"
+id = "148000"
+category = "Reverb"
+description = ""
+source = "Birds.ngrr"
+edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
+gr_version = "7.1.0"
+seen = 193
+xml = '''
+      <component id="148000" name="Raum" uuid="urZn6BQbQuOomqR1SbNInQ==">
+        <component-gui>
+          <view component-template-bank="Factory" component-template-name="INIT" stored-view-mode="1" view-mode="1" visible="true"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="20" static-automation="0">
+            <parameter id="Pwr" name="On/Off" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="mode" name="Mode" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="densityMode" name="Density" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="freeze" name="Freeze" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="preDSync" name="Sync" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="preDNumerator" name="Numerator" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="preDDenominator" name="Denom." value="2">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="preDMode" name="Sync Mode" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="preD" name="Predelay" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="preDFeedback" name="Feedback" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="highCut" name="High Cut" value="0.440000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="lowShelf" name="Low Cut" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="size" name="Size" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="diff" name="Diffusion" value="0.250000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="revTime" name="Decay" value="0.420000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="damp" name="Damp" value="0.250000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="mod" name="Modulation" value="0.250000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="mix" name="Mix" value="0.235000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="modFreq" name="Rate" value="0.250000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="reverbMix" name="Reverb" value="1.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+          </parameters>
+        </component-audio>
+      </component>
+'''

@@ -1,0 +1,42 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "Transpose Stretch"
+id = "103000"
+category = "Special FX"
+description = ""
+source = "SD Lengua.ngrr"
+edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
+gr_version = "7.0.1"
+seen = 67
+xml = '''
+      <component id="103000" name="Transpose Stretch" uuid="WgH9Sh9QTF6NQ6gp70AOmQ==">
+        <component-gui>
+          <view component-template-bank="Factory" component-template-name="INIT" stored-view-mode="1" view-mode="1" visible="true"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="7" static-automation="0">
+            <parameter id="Pwr" name="On/Off" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="K0" name="Key" value="0.400000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="G1" name="Size" value="0.505000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="S2" name="Amount" value="0.605000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="D3" name="Mix" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="S4" name="Bar" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="G5" name="Grain" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+          </parameters>
+        </component-audio>
+      </component>
+'''

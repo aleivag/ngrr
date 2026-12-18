@@ -5,6 +5,8 @@ id = "98000"
 category = "Delay"
 description = "Stereo delay with independent left/right time, level and feedback."
 source = "5492f6e5-europa.ngrr"
+gr_version = "7.1.0"
+seen = 166
 xml = '''
       <component id="98000" name="Twin Delay" uuid="dmdg5AGqQR2Za0qtudEoaQ==">
         <component-gui>

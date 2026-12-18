@@ -1,0 +1,21 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "SplitMS B"
+id = "139000"
+category = "Routing"
+description = "Part of a split rack or container. Recorded for completeness; can't be built from a sheet yet."
+source = "AYA 808BusCrunchi.ngrr"
+edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
+gr_version = "6.1.1"
+seen = 14
+routing = true
+xml = '''
+      <component id="139000" name="SplitMS B" uuid="i/PYfKs8S6KD9OI8pP3aUw==">
+        <component-gui>
+          <view component-template-bank="" component-template-name="" stored-view-mode="1" view-mode="0" visible="true"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="0" static-automation="0"/>
+        </component-audio>
+      </component>
+'''

@@ -28,8 +28,8 @@ def test_export_is_minimal(lib):
     ex = presets_to_sheet([Preset(data)], lib)
     skreamer = ex.presets[0].components[0]
     assert skreamer.params == {"Volume": "75%", "Tone": "45%", "Drive": "18%"}
-    assert ex.presets[0].components[2].template == "Hot Solo+"
-    assert ex.presets[0].components[2].params == {}
+    cab = ex.presets[0].components[2]
+    assert cab.template is None and cab.params["Cabinet"] == 7
 
 
 def test_multiline_and_quotes(lib):

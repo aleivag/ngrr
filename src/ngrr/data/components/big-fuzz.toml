@@ -5,6 +5,8 @@ id = "43000"
 category = "Distortion"
 description = "Thick, sustaining fuzz modeled on the Electro-Harmonix Big Muff. Gilmour-style lead fuzz."
 source = "36371acc-shine_oin_you.ngrr"
+gr_version = "7.0.2"
+seen = 27
 xml = '''
       <component id="43000" name="Big Fuzz" uuid="8VSJNMBIRcuphvdOSG0zdw==">
         <component-gui>

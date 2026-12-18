@@ -3,8 +3,10 @@
 name = "Matched Cabinet Pro"
 id = "156000"
 category = "Cabinets & Mics"
-description = "Cabinet that can be matched to each amp. Use \"template\" with the amp name to load the matching cab."
+description = "Cabinet that can be matched to each amp: set Cabinet to the number listed for your amp (see the Cabinet note)."
 source = "36371acc-shine_oin_you.ngrr"
+gr_version = "7.1.0"
+seen = 545
 xml = '''
       <component id="156000" name="Matched Cabinet Pro" uuid="0u3oPY90TUqw9E6Y1LHy/Q==">
         <component-gui>
@@ -35,18 +37,5 @@ xml = '''
       </component>
 '''
 
-[variants]
-
-[variants."High White"]
-Volume = "0.615000"
-X-Fade = "0.470000"
-Cabinet = "5"
-"Cab A/B" = "0"
-Stereo = "0"
-
-[variants."Hot Solo+"]
-Volume = "0.220000"
-X-Fade = "0.115000"
-Cabinet = "7"
-"Cab A/B" = "0"
-Stereo = "1"
+[notes]
+Cabinet = "matching cab per amp: AC Box = 2, AC Box XV = 2, Bass Invader = 19, Bass Pro = 1, Chicago = 18, Citrus = 2, Cool Plex = 3, Fire Breather = 20, Fire Seeker = 5, Gratifier = 4, High White = 5, Hot Plex = 6, Hot Solo+ = 7, Jazz Amp = 8, Jump = 24, Lead 800 = 10, Plex = 11, Rammfire = 10, Reverb Delight = 24, Super Fast 100 = 22, Twang Reverb = 13, Tweed Delight = 14, Ultrasonic = 16, Van 51 = 17"

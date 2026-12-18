@@ -5,6 +5,8 @@ id = "15000"
 category = "Distortion"
 description = "Mid-boosting overdrive modeled on the Ibanez Tube Screamer. Often used as a clean boost in front of an amp."
 source = "5492f6e5-europa.ngrr"
+gr_version = "7.1.0"
+seen = 153
 xml = '''
       <component id="15000" name="Skreamer" uuid="DWTRCkNOSoWvsNTNpuEqRg==">
         <component-gui>

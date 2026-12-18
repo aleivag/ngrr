@@ -11,7 +11,14 @@ LEGACY = Path(__file__).resolve().parent / "fixtures" / "legacy"
 
 @pytest.fixture(scope="session")
 def lib():
-    return Library.load(user=False)
+    """The bundled library plus the factory setups of the legacy library, the way a
+    user's library looks after `ngrr learn` (setups aren't bundled with ngrr)."""
+    lib = Library.load(user=False)
+    legacy = Library()
+    legacy.add_legacy_json(LEGACY / "ngrr_library.json")
+    for name, c in legacy.components.items():
+        lib.components[name].variants.update(c.variants)
+    return lib
 
 
 @pytest.fixture(autouse=True)

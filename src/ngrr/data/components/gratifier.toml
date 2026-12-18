@@ -5,6 +5,8 @@ id = "16000"
 category = "Amplifiers"
 description = "High-gain modern amp modeled on the Mesa/Boogie Dual Rectifier."
 source = "b2333d85-Carlos_in_Europe_1.ngrr"
+gr_version = "7.1.0"
+seen = 51
 xml = '''
       <component id="16000" name="Gratifier" uuid="G173I38vT5OWNZe7lDfOpg==">
         <component-gui>

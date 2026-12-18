@@ -1,5 +1,5 @@
 # Push a tag like v0.3.0 to build everything and attach it to a GitHub release:
-#   - self-contained binaries (PyInstaller) for Linux, macOS and Windows
+#   - self-contained binaries (compiled with Nuitka) for Linux, macOS and Windows
 #   - ngrr.pyz, a ~50 KB zipapp for any Python 3.11+
 #   - the wheel and sdist, which are also published to PyPI once the repository
 #     variable PUBLISH_PYPI is "true" (see README, "Releasing")
@@ -22,13 +22,24 @@ jobs:
           - { os: macos-latest,   asset: ngrr-macos-arm64 }
           - { os: windows-latest, asset: ngrr-windows-x86_64.exe }
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      NUITKA_CACHE_DIR: ${{ github.workspace }}/.nuitka-cache
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y patchelf
       - run: pip install -e ".[dev]"
-      - run: python packaging/build_binary.py
+      # Nuitka compiles Python to C; caching the compiled objects makes later releases much faster
+      - uses: actions/cache@v4
+        with:
+          path: .nuitka-cache
+          key: nuitka-${{ matrix.os }}-${{ hashFiles('pyproject.toml') }}-${{ github.sha }}
+          restore-keys: nuitka-${{ matrix.os }}-
+      - run: python packaging/build_binary.py --tool nuitka
       - name: Smoke test
         shell: bash
         run: |

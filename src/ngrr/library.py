@@ -164,7 +164,7 @@ class Library:
                     c = Component.from_toml(f)
                 except (tomllib.TOMLDecodeError, KeyError) as ex:
                     raise ValueError(f"{f}: broken component file: {ex}") from None
-                self.components[c.name] = c
+                self.components[c.name] = _merge(self.components.get(c.name), c)
 
     def add_legacy_json(self, path: Path) -> None:
         """Read the library format of the original single-file ngrr.py."""
@@ -311,6 +311,21 @@ class LearnReport:
     new: list = field(default_factory=list)          # (name, n params, n setups, version)
     updated: list = field(default_factory=list)      # (name, n setups added)
     log: list = field(default_factory=list)
+
+
+def _merge(below: Component | None, above: Component) -> Component:
+    """Layer ``above`` over ``below``: setups and notes are combined, and metadata the
+    upper layer leaves empty (category, description ...) comes from below. So a user's
+    learned copy keeps the setups it found while picking up ngrr's newer docs."""
+    if below is None:
+        return above
+    above.variants = {**below.variants, **above.variants}
+    above.notes = {**below.notes, **above.notes}
+    for attr in ("category", "description", "gr_version"):
+        if not getattr(above, attr):
+            setattr(above, attr, getattr(below, attr))
+    above.seen = max(above.seen, below.seen)
+    return above
 
 
 def _expand(paths):

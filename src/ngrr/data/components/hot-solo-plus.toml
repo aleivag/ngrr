@@ -5,6 +5,8 @@ id = "122000"
 category = "Amplifiers"
 description = "Hot-rodded lead amp modeled on the Soldano SLO-100. Channel 0 = Normal, 1 = Overdrive."
 source = "5492f6e5-europa.ngrr"
+gr_version = "7.0.1"
+seen = 55
 xml = '''
       <component id="122000" name="Hot Solo+" uuid="FD8oX3afRHWY8kpYqQ/ETQ==">
         <component-gui>

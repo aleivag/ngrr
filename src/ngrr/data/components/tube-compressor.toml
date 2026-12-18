@@ -5,6 +5,8 @@ id = "24000"
 category = "Dynamics"
 description = "Tube-style compressor for sustain and evening out dynamics."
 source = "36371acc-shine_oin_you.ngrr"
+gr_version = "7.0.1"
+seen = 185
 xml = '''
       <component id="24000" name="Tube Compressor" uuid="Sm5+wpQJQyy2UqBXOTnCog==">
         <component-gui>

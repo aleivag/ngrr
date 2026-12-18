@@ -6,6 +6,8 @@ category = "Delay"
 description = "Tape echo with two playback heads, wow/flutter, and a built-in spring reverb."
 source = "07cb0f60-empty.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
+gr_version = "7.1.0"
+seen = 139
 xml = '''
       <component id="78000" name="Tape Echo" uuid="73HBmcJ7RfiG4nFFsRleOA==">
         <component-gui>

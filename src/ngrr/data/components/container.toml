@@ -1,0 +1,223 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "Container"
+id = "90000"
+category = "Routing"
+description = "Part of a split rack or container. Recorded for completeness; can't be built from a sheet yet."
+source = "MS Reverse Quarter.ngrr"
+edition_tags = ["Guitar Rig 4"]
+nested = true
+gr_version = "7.0.1"
+seen = 92
+routing = true
+xml = '''
+      <component id="90000" name="Container" uuid="n/XTGLMVQaqjSTvYVjxd3A==">
+        <component-gui>
+          <view component-template-bank="" component-template-name="" stored-view-mode="1" view-mode="1" visible="true"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="17" static-automation="0">
+            <parameter id="Pwr" name="On/Off" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC1" name="Control 1" value="1.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC2" name="Control 2" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC3" name="Control 3" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC4" name="Control 4" value="0.255000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC5" name="Control 5" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC6" name="Control 6" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC7" name="Control 7" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC8" name="Control 8" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC9" name="Control 9" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC10" name="Control 10" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC11" name="Control 11" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC12" name="Control 12" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC13" name="Control 13" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC14" name="Control 14" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC15" name="Control 15" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MC16" name="Control 16" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+          </parameters>
+        </component-audio>
+        <combinator-audio num-macrocontrols="8"/>
+        <component-container content-visibility="0" num-components="2">
+          <component-data component-id="37000">
+            <component id="37000" name="Pitch Pedal" uuid="PoAjdSryR5K2OgK0mSDmzw==">
+              <component-gui>
+                <view component-template-bank="" component-template-name="" stored-view-mode="2" view-mode="2" visible="true"/>
+              </component-gui>
+              <component-audio version="2">
+                <parameters enable-automation="1" num-parameters="9" static-automation="0">
+                  <parameter id="Pwr" name="On/Off" value="0">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="W" name="Mix" value="0.185000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="Ped" name="Pitch" value="1.000000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="Del" name="Delay" value="0.000000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="MinS" name="Min Shift" value="0.500000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="MaxS" name="Max Shift" value="0.255000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="MinD" name="Min Detune" value="0.500000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="MaxD" name="Max Detune" value="0.500000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="F" name="Feedback" value="0.000000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                </parameters>
+              </component-audio>
+            </component>
+          </component-data>
+          <component-data component-id="118000">
+            <component id="118000" name="Reflektor" uuid="BBGzzsviQ/ORwQhkjL46cg==">
+              <component-gui>
+                <view component-template-bank="Factory" component-template-name="INIT" stored-view-mode="1" view-mode="1" visible="true"/>
+              </component-gui>
+              <convolutionreverb factory="1" filename="6 Big Studios/1.7s Vocal Studio - Digital.grir" irname="1.7s Vocal Studio - Digital" version="2"/>
+              <component-audio version="2">
+                <parameters enable-automation="1" num-parameters="21" static-automation="0">
+                  <parameter id="Pwr" name="On/Off" value="1">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="W0" name="Wet" value="1.000000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="S1" name="Size" value="0.365000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="S2" name="Start" value="0.000000">
+                    <base-parameters remote-max="0.585411" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="H3" name="High Gain" value="0.500000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="D4" name="Depth" value="0.500000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="R5" name="Reverse" value="1">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="F6" name="Sync" value="1">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="D7" name="Dry" value="0.000000">
+                    <base-parameters remote-max="0.000000" remote-min="1.000000"/>
+                  </parameter>
+                  <parameter id="D8" name="Decay" value="0.576677">
+                    <base-parameters remote-max="1.000000" remote-min="0.576677"/>
+                  </parameter>
+                  <parameter id="P9" name="Predelay" value="0.000000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="L10" name="Low Gain" value="0.500000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="P11" name="Pan" value="0.500000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="M12" name="Mute" value="0">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="R13" name="R Pos" value="0.000000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="L14" name="Low Freq" value="0.768620">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="H15" name="High Freq" value="0.421540">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="S16" name="Width" value="0.598520">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="F17" name="Peak Freq" value="0.500000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="G18" name="Peak Gain" value="0.500000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                  <parameter id="Q19" name="Peak Q" value="0.500000">
+                    <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+                  </parameter>
+                </parameters>
+              </component-audio>
+            </component>
+          </component-data>
+        </component-container>
+        <modulationdb inner-version="4" num-connections="0" num-matrix-rows="0" version="2"/>
+        <aelayer num-controller="16">
+          <controltarget name="FF - RV" slot="0" togglemode="1" version="3">
+            <controlparam component-id="118000" enable="1" max-value="1.000000" min-value="0.000000" mode="0" target-name="W0" target-number="1"/>
+            <controlparam component-id="118000" enable="1" max-value="0.000000" min-value="1.000000" mode="0" target-name="D7" target-number="1"/>
+          </controltarget>
+          <controltarget name="Rev Dec 1/4 - 1/1" slot="1" togglemode="1" version="3">
+            <controlparam component-id="118000" enable="1" max-value="1.000000" min-value="0.576677" mode="0" target-name="D8" target-number="1"/>
+          </controltarget>
+          <controltarget name="Pitch Mix" slot="2" togglemode="1" version="3">
+            <controlparam component-id="37000" enable="1" max-value="1.000000" min-value="0.000000" mode="0" target-name="W" target-number="1"/>
+          </controltarget>
+          <controltarget name="Control 4" slot="3" togglemode="1" version="3">
+            <controlparam component-id="37000" enable="1" max-value="1.000000" min-value="0.000000" mode="0" target-name="MaxS" target-number="1"/>
+          </controltarget>
+          <controltarget name="Control 5" slot="4" togglemode="1" version="3">
+            <controlparam component-id="37000" enable="1" max-value="1.000000" min-value="0.000000" mode="0" target-name="F" target-number="1"/>
+          </controltarget>
+          <controltarget name="Control 6" slot="5" togglemode="1" version="3">
+            <controlparam component-id="37000" enable="1" max-value="1.000000" min-value="0.000000" mode="0" target-name="Del" target-number="1"/>
+          </controltarget>
+          <controltarget name="Control 7" slot="6" togglemode="1" version="3"/>
+          <controltarget name="Control 8" slot="7" togglemode="1" version="3"/>
+          <controltarget name="Control 9" slot="8" togglemode="1" version="3"/>
+          <controltarget name="Control 10" slot="9" togglemode="1" version="3"/>
+          <controltarget name="Control 11" slot="10" togglemode="1" version="3"/>
+          <controltarget name="Control 12" slot="11" togglemode="1" version="3"/>
+          <controltarget name="Control 13" slot="12" togglemode="1" version="3"/>
+          <controltarget name="Control 14" slot="13" togglemode="1" version="3"/>
+          <controltarget name="Control 15" slot="14" togglemode="1" version="3"/>
+          <controltarget name="Control 16" slot="15" togglemode="1" version="3"/>
+        </aelayer>
+        <combinator controllermode0="0" controllermode1="0" controllermode10="0" controllermode11="0" controllermode12="0" controllermode13="0" controllermode14="0" controllermode15="0" controllermode2="0" controllermode3="0" controllermode4="0" controllermode5="0" controllermode6="0" controllermode7="0" controllermode8="0" controllermode9="0"/>
+      </component>
+'''

@@ -6,6 +6,8 @@ category = "Delay"
 description = "Native Instruments' Replika delay: modern, analog (BBD), tape, diffusion and vintage-digital styles."
 source = "4009814d-empty.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 LE"]
+gr_version = "7.1.0"
+seen = 123
 xml = '''
       <component id="158000" name="Replika GR" uuid="b72Me4UzQPab/TtPLXvxvQ==">
         <component-gui>

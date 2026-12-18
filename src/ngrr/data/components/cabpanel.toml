@@ -1,0 +1,59 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "CabPanel"
+id = "10000"
+category = "Cabinets & Mics"
+description = "Guitar Rig 4-era cabinet. Prefer Matched Cabinet Pro or Control Room Pro."
+source = "FD Tense Tides.ngrr"
+edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
+gr_version = "6.0.4"
+seen = 9
+xml = '''
+      <component id="10000" name="CabPanel" uuid="sB/k88aEl0Cpxe3e0cFkqA==">
+        <component-gui>
+          <view component-template-bank="" component-template-name="" stored-view-mode="1" view-mode="0" visible="false"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="12" static-automation="0">
+            <parameter id="Vol" name="Volume" value="0.593750">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Pan" name="Pan" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Air" name="Air" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Dst" name="Distance" value="0.000000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Bs" name="Bass" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Trb" name="Treble" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Sz" name="Size" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Cab" name="Cabinet" value="27">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+              <cabinet-stream-converter version="3"/>
+            </parameter>
+            <parameter id="Phs" name="Phase" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+              <phase-stream-converter version="2"/>
+            </parameter>
+            <parameter id="Mic" name="Mic" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MPos" name="Mic Pos" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Pwr" name="On" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+          </parameters>
+        </component-audio>
+      </component>
+'''

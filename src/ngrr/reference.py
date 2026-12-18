@@ -22,7 +22,7 @@ def component_markdown(c: Component, level: int = 2) -> str:
     elif c.description:
         out += [c.description, ""]
     if c.variants:
-        out += ["Known setups (`template = \"...\"`): " + ", ".join(f"`{v}`" for v in sorted(c.variants)), ""]
+        out += ["Setups in your library (`template = \"...\"`, local only): " + ", ".join(f"`{v}`" for v in sorted(c.variants)), ""]
     if c.nested:
         out += ["Contains nested components; only its top-level parameters can be set.", ""]
     out += ["| Parameter | Kind | Baseline |", "|---|---|---|"]
@@ -62,7 +62,8 @@ Rules:
   Name presets "<Song> - <Part>". Fill in title, artist, album, year, guitarist, tags.
 - Order components as a real signal chain: dynamics/boost/drive -> amp -> cabinet ->
   modulation -> delay -> reverb.
-- Every amp needs a cabinet after it (Matched Cabinet Pro with `template = "<amp name>"` when that setup is known).
+- Every amp needs a cabinet after it: Matched Cabinet Pro with `Cabinet` set to the number its notes list for that amp.
+- Write every value explicitly; don't use `template` in sheets meant for sharing.
 - Knobs are positions, not units: 0..1, "NN%" or clock positions like "2:00".
 - Use `description` (Markdown) to explain the gear the original guitarist used, how the
   preset approximates it, which guitar/pickup to use and what to tweak by ear.

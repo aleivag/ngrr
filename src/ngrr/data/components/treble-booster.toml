@@ -5,6 +5,8 @@ id = "40000"
 category = "Distortion"
 description = "Germanium treble booster modeled on the Dallas Rangemaster. Pushes the amp and brightens the tone."
 source = "36371acc-shine_oin_you.ngrr"
+gr_version = "7.0.0"
+seen = 39
 xml = '''
       <component id="40000" name="Treble Booster" uuid="LfdDbomXRFmlBc7M587kZw==">
         <component-gui>

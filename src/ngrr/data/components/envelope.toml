@@ -1,0 +1,60 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "Envelope"
+id = "57000"
+category = "Modifiers"
+description = "Modifier: moves parameters of other components over time. Its links to other components can't be set from a sheet yet, so on its own it does nothing."
+source = "VHS Board.ngrr"
+edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
+gr_version = "7.1.0"
+seen = 48
+xml = '''
+      <component id="57000" name="Envelope" uuid="l8Ap+3yGScyoVmB3whNXHQ==">
+        <component-gui>
+          <view component-template-bank="Factory" component-template-name="Decay" stored-view-mode="1" view-mode="0" visible="true"/>
+        </component-gui>
+        <MultiStepEnvelopeAU>
+          <multistepenvelopedata data-pos="0.000000" data-scale="4.676871" edit-mode-slide="true" grid-mode="true" loop-end="1" loop-start="0" zoom-pos="0.000000">
+            <break-points num-break-points="3">
+              <break-point level="1.000000" locked="false" slope="0.500000" time="1.000000"/>
+              <break-point level="-0.023256" locked="false" slope="0.050000" time="62.500000"/>
+              <break-point level="-0.011494" locked="false" slope="0.430000" time="375.000000"/>
+            </break-points>
+          </multistepenvelopedata>
+          <component-audio version="2">
+            <parameters enable-automation="1" num-parameters="10" static-automation="0">
+              <parameter id="Pwr" name="On/Off" value="1">
+                <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+              </parameter>
+              <parameter id="snc" name="Sync" value="1">
+                <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+              </parameter>
+              <parameter id="L" name="Loop" value="0">
+                <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+              </parameter>
+              <parameter id="rR" name="Release" value="0">
+                <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+              </parameter>
+              <parameter id="at" name="Auto" value="1">
+                <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+              </parameter>
+              <parameter id="md1" name="Mod Depth 1" value="1.000000">
+                <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+              </parameter>
+              <parameter id="md2" name="Mod Depth 2" value="0.500000">
+                <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+              </parameter>
+              <parameter id="md3" name="Mod Depth 3" value="0.500000">
+                <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+              </parameter>
+              <parameter id="md4" name="Mod Depth 4" value="0.500000">
+                <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+              </parameter>
+              <parameter id="S" name="Sidechain" value="0">
+                <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+              </parameter>
+            </parameters>
+          </component-audio>
+        </MultiStepEnvelopeAU>
+      </component>
+'''

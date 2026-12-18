@@ -1,0 +1,21 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "CrossOver B"
+id = "51000"
+category = "Routing"
+description = "Part of a split rack or container. Recorded for completeness; can't be built from a sheet yet."
+source = "Fizzy.ngrr"
+edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
+gr_version = "7.0.0"
+seen = 76
+routing = true
+xml = '''
+      <component id="51000" name="CrossOver B" uuid="lkM4BLpTSnyUf8gyAY8CCg==">
+        <component-gui>
+          <view component-template-bank="" component-template-name="" stored-view-mode="1" view-mode="0" visible="true"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="0" static-automation="0"/>
+        </component-audio>
+      </component>
+'''

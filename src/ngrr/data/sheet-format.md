@@ -42,8 +42,8 @@ enabled = true
 params  = { Sustain = "68%", Tone = "42%", Volume = "35%" }
 
 [[preset.component]]
-type     = "Matched Cabinet Pro"
-template = "High White"            # load a known factory setup, then apply params
+type   = "Matched Cabinet Pro"
+params = { Cabinet = 5 }           # cab 5 = the one matched to the High White
 
 [[preset.component]]
 type = "Tape Echo"
@@ -92,7 +92,7 @@ Other top-level keys are kept and ignored by ngrr, so collections can add their 
 |---|---|
 | `type` | **Required.** Component name exactly as listed by `ngrr components` |
 | `enabled` | `true` / `false`. Disabled units stay in the rack, ready to switch on |
-| `template` | A known factory setup of the component (see `ngrr components NAME`) |
+| `template` | A factory setup from your own library (collected by `ngrr learn` from your Guitar Rig presets; not shipped with ngrr). Avoid it in sheets you share: they won't build elsewhere |
 | `params` | Table of parameter name = value |
 | `note` | Free text, ignored by the builder |
 

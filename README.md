@@ -23,8 +23,8 @@ type   = "High White"
 params = { Normal = "40%", Bass = "45%", Mid = "65%", Treble = "50%" }
 
 [[preset.component]]
-type     = "Matched Cabinet Pro"
-template = "High White"
+type   = "Matched Cabinet Pro"
+params = { Cabinet = 5 }      # the cab matched to the High White
 
 [[preset]]
 name = "Shine On - Verse"
@@ -56,7 +56,8 @@ From the [releases page](https://github.com/aleivag/ngrr/releases) you can also 
 - **`ngrr.pyz`**: the whole tool in one ~50 KB file. Runs with any Python 3.11+:
   `python3 ngrr.pyz build song.toml`. (`ngrr view` works if Textual is installed in that Python.)
 - **A self-contained binary** for macOS, Linux or Windows: no Python needed, viewer included,
-  15–30 MB. On macOS, clear the quarantine flag the first time:
+  about 20 MB, compiled with [Nuitka](https://nuitka.net). The first run unpacks it into your
+  cache folder; later runs start instantly. On macOS, clear the quarantine flag the first time:
   `xattr -d com.apple.quarantine ngrr-macos-arm64`.
 
 ## Commands
@@ -83,7 +84,8 @@ In short:
   `tags`, a Markdown `description` ...). A collection site can index on them.
 - Each `[[preset]]` is one `.ngrr`. Its `[[preset.component]]` entries are the rack, top to bottom.
 - Knobs take `0.45`, `"45%"` or a clock position (`"2:00"`, `"noon"`). Switches take whole numbers.
-- `template` loads a known factory setup (e.g. the Matched Cabinet Pro cab for an amp).
+- `template` loads a factory setup from *your* library (`ngrr learn` collects them from your Guitar Rig
+  presets; they aren't shipped with ngrr). Sheets meant for sharing should spell values out instead.
 - `[defaults.fixed.Rack]` sets master volume, limiter etc. for every preset in the sheet.
 - JSON works too, including the single-preset JSON of the original `ngrr.py`.
 
@@ -129,7 +131,8 @@ ngrr learn -n ~/path/to/presets/                  # a whole folder, recursively;
 
 Learning from a folder of presets (for example Guitar Rig's factory library) picks, for each
 component, the copy saved by the newest Guitar Rig version, reads components nested in
-containers and split racks, and collects every factory setup (`template`) it finds.
+containers and split racks, and collects every factory setup (`template`) it finds into your
+library. ngrr ships component definitions only; factory setups stay on your machine.
 Split-rack and container parts are recorded but can't be built from a sheet yet.
 
 Libraries are layered: bundled, then the user library, then `$NGRR_LIBRARY`, then `--library DIR`.
@@ -170,7 +173,7 @@ name. ngrr edits the XML text and recomputes every size field that encloses an e
 python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/pytest
 .venv/bin/ngrr docs components > docs/components.md   # after changing the library
-python packaging/build_binary.py                      # self-contained binary in dist/
+python packaging/build_binary.py                      # self-contained binary in dist/ (Nuitka)
 python packaging/build_zipapp.py                      # dist/ngrr.pyz
 ```
 

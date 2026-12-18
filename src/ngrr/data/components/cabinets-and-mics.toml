@@ -1,0 +1,27 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "Cabinets & Mics"
+id = "11000"
+category = "Cabinets & Mics"
+description = "Guitar Rig 4-era cabinet. Prefer Matched Cabinet Pro or Control Room Pro."
+source = "FD Tense Tides.ngrr"
+edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
+gr_version = "6.0.4"
+seen = 7
+xml = '''
+      <component id="11000" name="Cabinets &amp; Mics" uuid="UWM54omQSSOerIHZqtHIEQ==">
+        <component-gui>
+          <view component-template-bank="GR4" component-template-name="INIT" stored-view-mode="1" view-mode="0" visible="true"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="2" static-automation="0">
+            <parameter id="Pwr" name="On/Off" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MV" name="Volume" value="0.305650">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+          </parameters>
+        </component-audio>
+      </component>
+'''

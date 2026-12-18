@@ -1,0 +1,37 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "Split Mix"
+id = "9000"
+category = "Routing"
+description = "Part of a split rack or container. Recorded for completeness; can't be built from a sheet yet."
+source = "Transition Sweeper.ngrr"
+edition_tags = ["Guitar Rig 4"]
+gr_version = "7.1.0"
+seen = 427
+routing = true
+xml = '''
+      <component id="9000" name="Split Mix" uuid="ZOzvqvBDQDu1mgP8SZKB/g==">
+        <component-gui>
+          <view component-template-bank="" component-template-name="" stored-view-mode="1" view-mode="1" visible="true"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="5" static-automation="0">
+            <parameter id="PanA" name="Pan A" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="PanB" name="Pan B" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="XFade" name="X-Fade" value="0.695000">
+              <base-parameters remote-max="0.547500" remote-min="0.695000"/>
+            </parameter>
+            <parameter id="DM" name="Dual Mono" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="iP" name="Invert" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+          </parameters>
+        </component-audio>
+      </component>
+'''

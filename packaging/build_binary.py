@@ -1,8 +1,10 @@
 """Build a self-contained ``ngrr`` executable (Python + Textual included).
 
     pip install -e '.[dev]'
-    python packaging/build_binary.py                  # PyInstaller -> dist/ngrr
-    python packaging/build_binary.py --tool nuitka    # Nuitka (needs a C compiler) -> dist/ngrr
+    python packaging/build_binary.py                  # Nuitka (needs a C compiler) -> dist/ngrr
+    python packaging/build_binary.py --tool pyinstaller   # faster to build, slower to start
+
+Releases use Nuitka: in CI it started 6-20x faster than PyInstaller (~0.07 s vs 0.4-1.2 s).
 
 Prints the build time. On Windows the output is dist/ngrr.exe.
 """
@@ -45,7 +47,7 @@ def nuitka() -> list[str]:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tool", choices=["pyinstaller", "nuitka"], default="pyinstaller")
+    ap.add_argument("--tool", choices=["pyinstaller", "nuitka"], default="nuitka")
     args = ap.parse_args()
     (ROOT / "dist").mkdir(exist_ok=True)
     start = time.monotonic()

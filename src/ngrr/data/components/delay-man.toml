@@ -5,6 +5,8 @@ id = "82000"
 category = "Delay"
 description = "Analog bucket-brigade delay with chorus/vibrato, modeled on the Electro-Harmonix Deluxe Memory Man."
 source = "36371acc-shine_oin_you.ngrr"
+gr_version = "7.0.2"
+seen = 150
 xml = '''
       <component id="82000" name="Delay Man" uuid="S9O/6c1fQ8e330GE/ncaGA==">
         <component-gui>

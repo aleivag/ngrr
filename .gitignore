@@ -11,3 +11,4 @@ build/
 examples/*.ngrr
 
 ngrr-self-test.svg
+.nuitka-cache/

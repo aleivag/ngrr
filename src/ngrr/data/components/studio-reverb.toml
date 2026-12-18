@@ -5,6 +5,8 @@ id = "33000"
 category = "Reverb"
 description = "Studio-quality algorithmic reverb (rooms, halls, plates)."
 source = "36371acc-shine_oin_you.ngrr"
+gr_version = "7.0.1"
+seen = 183
 xml = '''
       <component id="33000" name="Studio Reverb" uuid="xXzRBmG+QfCsGXTZCSgBvg==">
         <component-gui>
@@ -40,14 +42,3 @@ xml = '''
         </component-audio>
       </component>
 '''
-
-[variants]
-
-[variants.Jazzy]
-Mix = "0.296875"
-Predelay = "0.543750"
-Size = "0.781250"
-Bright = "0.500000"
-Treble = "0.380000"
-Stereo = "0.810000"
-Mute = "0"

@@ -1,0 +1,34 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "Noise Reduction"
+id = "67000"
+category = "Dynamics"
+description = ""
+source = "Bass Rage Metal.ngrr"
+edition_tags = ["Guitar Rig 4"]
+gr_version = "7.0.0"
+seen = 54
+xml = '''
+      <component id="67000" name="Noise Reduction" uuid="gLbf8FMxQI2+Gj3tpHYg3Q==">
+        <component-gui>
+          <view component-template-bank="Factory" component-template-name="INIT" stored-view-mode="1" view-mode="1" visible="true"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="4" static-automation="0">
+            <parameter id="Pwr" name="On/Off" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="T" name="Threshold" value="0.420972">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+              <threshold-stream-converter version="2"/>
+            </parameter>
+            <parameter id="H" name="De-Hiss" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="R" name="Release" value="0.606640">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+          </parameters>
+        </component-audio>
+      </component>
+'''

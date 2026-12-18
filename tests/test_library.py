@@ -3,14 +3,21 @@ from ngrr import Library, Preset, build_sheet, parse_sheet
 from ngrr.library import Component, user_dir
 
 
-def test_builtin_matches_legacy_json(lib):
+def test_builtin_matches_legacy_json():
     legacy = Library()
     legacy.add_legacy_json(LEGACY / "ngrr_library.json")
-    assert legacy.base == lib.base
-    assert set(legacy.components) == set(lib.components)
+    builtin = Library.load(user=False)
+    assert legacy.base == builtin.base
+    assert set(legacy.components) <= set(builtin.components)
     for name, c in legacy.components.items():
-        assert lib.components[name].xml == c.xml
-        assert lib.components[name].variants == c.variants
+        assert builtin.components[name].xml == c.xml
+
+
+def test_builtin_has_no_factory_setups_and_all_categorized():
+    builtin = Library.load(user=False)
+    assert len(builtin.components) >= 140
+    assert not any(c.variants for c in builtin.components.values())
+    assert all(c.category for c in builtin.components.values())
 
 
 def test_component_toml_round_trip(lib, tmp_path):
@@ -113,3 +120,18 @@ def test_padded_xml_blob(lib):
     struct.pack_into("<I", padded, lmx + 8, xl - len(b"   stale tail"))
     p = Preset(bytes(padded))
     assert p.units()[0].type == "Skreamer"
+
+
+def test_layers_merge(tmp_path):
+    """A user's learned copy adds setups but keeps the bundled category/description."""
+    from ngrr.library import Component, user_dir
+    builtin = Library.load(user=False)
+    hw = builtin.components["High White"]
+    d = user_dir() / "components"
+    d.mkdir(parents=True)
+    mine = Component(name="High White", id=hw.id, xml=hw.xml, variants={"Mine": {"Bass": "0.100000"}})
+    (d / "high-white.toml").write_text(mine.to_toml())
+    lib = Library.load()
+    got = lib.components["High White"]
+    assert got.category == hw.category and got.description == hw.description
+    assert "Mine" in got.variants

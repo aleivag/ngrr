@@ -5,6 +5,8 @@ id = "87000"
 category = "Amplifiers"
 description = "Loud, clean-headroom British amp modeled on the Hiwatt DR103 (Normal and Brilliant channels). Classic David Gilmour / Pete Townshend amp."
 source = "36371acc-shine_oin_you.ngrr"
+gr_version = "7.0.1"
+seen = 35
 xml = '''
       <component id="87000" name="High White" uuid="E73puKSUTCKRuQGcq5kE0w==">
         <component-gui>

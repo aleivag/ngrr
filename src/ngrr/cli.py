@@ -61,8 +61,8 @@ enabled = true
 params  = {{ Normal = "35%", Bass = "45%", Mid = "55%", Treble = "55%", Presence = "40%" }}
 
 [[preset.component]]
-type     = "Matched Cabinet Pro"
-template = "High White"
+type    = "Matched Cabinet Pro"
+params  = {{ Cabinet = 5, Volume = 0.615, "X-Fade" = 0.47 }}   # Cabinet 5 = the High White's matched cab
 
 [[preset.component]]
 type    = "Studio Reverb"
@@ -84,8 +84,8 @@ enabled = true
 params  = {{ Normal = "40%", Bass = "45%", Mid = "65%", Treble = "50%", Presence = "35%" }}
 
 [[preset.component]]
-type     = "Matched Cabinet Pro"
-template = "High White"
+type    = "Matched Cabinet Pro"
+params  = {{ Cabinet = 5, Volume = 0.615, "X-Fade" = 0.47 }}   # Cabinet 5 = the High White's matched cab
 
 [[preset.component]]
 type    = "Delay Man"

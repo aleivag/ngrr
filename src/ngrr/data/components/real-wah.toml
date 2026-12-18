@@ -1,0 +1,30 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "Real Wah"
+id = "72000"
+category = "Filters & Wahs"
+description = ""
+source = "JC Birds for Miles.ngrr"
+edition_tags = ["Guitar Rig 4"]
+gr_version = "6.1.1"
+seen = 6
+xml = '''
+      <component id="72000" name="Real Wah" uuid="PppRi1tiTTuCzckQj71isg==">
+        <component-gui>
+          <view component-template-bank="Factory" component-template-name="INIT" stored-view-mode="1" view-mode="1" visible="true"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="3" static-automation="0">
+            <parameter id="Pwr" name="On/Off" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="CASSt" name="Stereo" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Pd" name="Wah" value="0.503231">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+          </parameters>
+        </component-audio>
+      </component>
+'''

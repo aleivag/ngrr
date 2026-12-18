@@ -5,6 +5,8 @@ id = "75000"
 category = "Modulation"
 description = "Classic phaser modeled on the MXR Phase 90 family, with extra controls."
 source = "36371acc-shine_oin_you.ngrr"
+gr_version = "7.1.0"
+seen = 34
 xml = '''
       <component id="75000" name="Phaser Nine" uuid="mSTcKkXlTEO6Zt3Mj9gqPQ==">
         <component-gui>

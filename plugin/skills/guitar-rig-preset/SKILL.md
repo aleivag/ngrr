@@ -43,8 +43,8 @@ Each component has a category and, for amps and pedals, the real gear it's model
    Name them `"<Song> - <Part>"`. Keep the same rig across presets of one song where
    you can, toggling units with `enabled = true/false`, so switching is seamless.
 4. Signal order: compressor/boost/drive/fuzz -> amp -> cabinet -> modulation -> delay -> reverb.
-   Every amp needs a cabinet: `Matched Cabinet Pro` with `template = "<amp name>"`
-   when that setup is listed.
+   Every amp needs a cabinet: `Matched Cabinet Pro` with `Cabinet` set to the number listed for that amp in its notes (`ngrr components "Matched Cabinet Pro"`).
+   Write all values explicitly; `template` only works where the user learned that setup locally.
 5. Values are knob positions, not units: `0.45`, `"45%"` or `"2:00"` (7:00 = min,
    12:00 = half, 5:00 = max). Switches take whole numbers. Set every parameter that
    matters; omitted ones fall back to a baseline that may not suit the song.

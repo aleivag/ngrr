@@ -20,7 +20,7 @@ dependencies = []          # the core is standard library only
 
 [project.optional-dependencies]
 tui = ["textual>=0.80"]
-dev = ["pytest>=8", "textual>=0.80", "pyinstaller>=6"]
+dev = ["pytest>=8", "textual>=0.80", "nuitka>=2.5", "zstandard", "ordered-set", "pyinstaller>=6"]
 
 [project.scripts]
 ngrr = "ngrr.cli:main"
