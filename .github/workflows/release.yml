@@ -1,5 +1,8 @@
-# Push a tag like v0.2.0 to build self-contained binaries and a wheel,
-# and attach them to a GitHub release.
+# Push a tag like v0.3.0 to build everything and attach it to a GitHub release:
+#   - self-contained binaries (PyInstaller) for Linux, macOS and Windows
+#   - ngrr.pyz, a ~50 KB zipapp for any Python 3.11+
+#   - the wheel and sdist, which are also published to PyPI once the repository
+#     variable PUBLISH_PYPI is "true" (see README, "Releasing")
 name: Release
 on:
   push:
@@ -7,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   binaries:
@@ -33,22 +36,44 @@ jobs:
           "$exe" --version
           "$exe" build examples/santana-europa.toml -o smoke/
           "$exe" check smoke/*.ngrr
+          "$exe" view --self-test examples/pink-floyd-shine-on-you-crazy-diamond.toml
           mv "$exe" "dist/${{ matrix.asset }}"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.asset }}
           path: dist/${{ matrix.asset }}
 
-  release:
-    needs: binaries
+  python:
     runs-on: ubuntu-latest
-    if: startsWith(github.ref, 'refs/tags/')
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: pip install build && python -m build
+      - name: Check the tag matches the package version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          v=$(python -c "import re;print(re.search(r'__version__ = \"(.+?)\"', open('src/ngrr/__init__.py').read())[1])")
+          [ "v$v" = "$GITHUB_REF_NAME" ] || { echo "tag $GITHUB_REF_NAME != version $v"; exit 1; }
+      - run: pip install build twine && python -m build && twine check dist/*
+      - run: python packaging/build_zipapp.py zipapp/ngrr.pyz && python -I zipapp/ngrr.pyz --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-dist
+          path: dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zipapp
+          path: zipapp/ngrr.pyz
+
+  release:
+    needs: [binaries, python]
+    runs-on: ubuntu-latest
+    if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
@@ -57,6 +82,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          chmod +x artifacts/ngrr-linux-x86_64 artifacts/ngrr-macos-arm64
-          gh release create "$GITHUB_REF_NAME" --generate-notes --title "ngrr $GITHUB_REF_NAME" \
-            artifacts/* dist/*.whl dist/*.tar.gz
+          chmod +x artifacts/ngrr-linux-x86_64 artifacts/ngrr-macos-arm64 artifacts/ngrr.pyz
+          gh release create "$GITHUB_REF_NAME" --generate-notes --title "ngrr $GITHUB_REF_NAME" artifacts/*
+
+  pypi:
+    needs: release
+    if: startsWith(github.ref, 'refs/tags/') && vars.PUBLISH_PYPI == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/ngrr
+    permissions:
+      id-token: write          # PyPI trusted publishing: no API token stored anywhere
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: python-dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

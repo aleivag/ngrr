@@ -1,6 +1,6 @@
 {
   "name": "guitar-rig",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Design Native Instruments Guitar Rig 7 presets for any song with ngrr, and contribute them to the guitar-rig-presets collection.",
   "author": { "name": "aleivag" },
   "homepage": "https://github.com/aleivag/ngrr",

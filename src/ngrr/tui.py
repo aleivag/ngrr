@@ -258,3 +258,22 @@ class PresetViewer(App):
 
 def run(path, lib: Library, watch: bool = True) -> None:
     PresetViewer(Path(path), lib, watch=watch).run()
+
+
+def self_test(path, lib: Library) -> int:
+    """Render a sheet headless and return the number of rack units drawn.
+
+    Used by CI to prove that a frozen binary (PyInstaller, Nuitka) bundled Textual correctly.
+    """
+    import asyncio
+
+    async def go() -> int:
+        app = PresetViewer(Path(path), lib, watch=False)
+        async with app.run_test(size=(120, 40)) as pilot:
+            await pilot.pause(0.3)
+            await pilot.press("a")
+            await pilot.pause(0.2)
+            app.save_screenshot("ngrr-self-test.svg", path=str(Path.cwd()))
+            return len(app.query("Unit"))
+
+    return asyncio.run(go())

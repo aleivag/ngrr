@@ -1,0 +1,60 @@
+# Manually run: builds ngrr with PyInstaller and with Nuitka on each OS, checks both
+# (including the Textual viewer) and compares size and startup time against the zipapp.
+name: Compare binaries
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        tool: [pyinstaller, nuitka]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - if: matrix.os == 'ubuntu-latest' && matrix.tool == 'nuitka'
+        run: sudo apt-get update && sudo apt-get install -y patchelf
+      - run: pip install -e ".[dev]" nuitka zstandard ordered-set
+      - name: Build
+        shell: bash
+        run: |
+          start=$(date +%s)
+          python packaging/build_binary.py --tool ${{ matrix.tool }}
+          echo "BUILD_SECONDS=$(( $(date +%s) - start ))" >> "$GITHUB_ENV"
+      - name: Check
+        shell: bash
+        run: |
+          exe=dist/ngrr; [ -f dist/ngrr.exe ] && exe=dist/ngrr.exe
+          "$exe" --version
+          "$exe" build examples/santana-europa.toml -o smoke/
+          "$exe" check smoke/*.ngrr
+          "$exe" view --self-test examples/pink-floyd-shine-on-you-crazy-diamond.toml
+          echo "EXE=$exe" >> "$GITHUB_ENV"
+      - name: Benchmark
+        shell: bash
+        run: |
+          echo "| build | os | size | first run | repeat run | build 3 presets |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|---|---|---|---|---|---|" >> "$GITHUB_STEP_SUMMARY"
+          python packaging/bench.py "$EXE" "${{ matrix.tool }}" --json bench.json
+          if [ "${{ matrix.tool }}" = pyinstaller ]; then
+            python packaging/build_zipapp.py
+            python packaging/bench.py "python dist/ngrr.pyz" zipapp --json bench-zipapp.json
+          fi
+          python - <<PY
+          import json, os, pathlib
+          for f in pathlib.Path(".").glob("bench*.json"):
+              d = json.loads(f.read_text()); d["build_time_s"] = int(os.environ["BUILD_SECONDS"]) if "zipapp" not in f.name else 0
+              f.write_text(json.dumps(d))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-${{ matrix.os }}-${{ matrix.tool }}
+          path: |
+            bench*.json
+            ${{ env.EXE }}
+            ngrr-self-test.svg

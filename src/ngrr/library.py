@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import base64
 import difflib
+import importlib.resources
 import json
 import os
 import re
@@ -33,7 +34,9 @@ from .preset import Preset
 from .values import to_python
 from .xmlutil import comp_header, nested_blocks, params_of, template_name
 
-BUILTIN_DIR = Path(__file__).resolve().parent / "data"
+# importlib.resources works from a normal install, a zipapp, PyInstaller and Nuitka builds.
+# It returns a pathlib.Path or a zipfile.Path; only their common API is used below.
+BUILTIN_DIR = importlib.resources.files("ngrr") / "data"
 
 
 def user_dir() -> Path:
@@ -75,9 +78,8 @@ class Component:
 
     # -- persistence
     @classmethod
-    def from_toml(cls, path: Path) -> "Component":
-        with open(path, "rb") as fh:
-            d = tomllib.load(fh)
+    def from_toml(cls, path) -> "Component":
+        d = tomllib.loads(path.read_bytes().decode("utf-8"))
         return cls(name=d["name"], id=str(d["id"]), xml=d["xml"].strip("\n"),
                    source=d.get("source", ""), category=d.get("category", ""),
                    description=d.get("description", "").strip(),
@@ -118,9 +120,9 @@ class Library:
     @classmethod
     def load(cls, extra=(), builtin: bool = True, user: bool = True) -> "Library":
         lib = cls()
-        layers: list[Path] = []
         if builtin:
-            layers.append(BUILTIN_DIR)
+            lib.add_dir(BUILTIN_DIR)
+        layers: list[Path] = []
         if user:
             layers.append(user_dir())
         layers += [Path(p) for p in os.environ.get("NGRR_LIBRARY", "").split(os.pathsep) if p]
@@ -134,14 +136,14 @@ class Library:
                 raise ValueError(f"library {p} not found")
         return lib
 
-    def add_dir(self, path: Path) -> None:
+    def add_dir(self, path) -> None:
         self.dirs.append(path)
         base = path / "base.ngrr"
         if base.is_file():
             self.base, self.base_source = base.read_bytes(), str(base)
         cdir = path / "components"
         if cdir.is_dir():
-            for f in sorted(cdir.glob("*.toml")):
+            for f in sorted((f for f in cdir.iterdir() if f.name.endswith(".toml")), key=lambda f: f.name):
                 try:
                     c = Component.from_toml(f)
                 except (tomllib.TOMLDecodeError, KeyError) as ex:

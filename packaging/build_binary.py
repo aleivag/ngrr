@@ -1,28 +1,60 @@
-"""Build a self-contained ``ngrr`` executable (Python + Textual included) with PyInstaller.
+"""Build a self-contained ``ngrr`` executable (Python + Textual included).
 
     pip install -e '.[dev]'
-    python packaging/build_binary.py          # -> dist/ngrr  (dist/ngrr.exe on Windows)
+    python packaging/build_binary.py                  # PyInstaller -> dist/ngrr
+    python packaging/build_binary.py --tool nuitka    # Nuitka (needs a C compiler) -> dist/ngrr
+
+Prints the build time. On Windows the output is dist/ngrr.exe.
 """
+import argparse
 import platform
+import re
+import subprocess
 import sys
+import time
 from pathlib import Path
 
-import PyInstaller.__main__
-
 ROOT = Path(__file__).resolve().parent.parent
+ENTRY = ROOT / "packaging" / "ngrr_entry.py"
+EXE = "ngrr.exe" if sys.platform == "win32" else "ngrr"
+VERSION = re.search(r'__version__ = "([^"]+)"', (ROOT / "src/ngrr/__init__.py").read_text()).group(1)
 
-PyInstaller.__main__.run([
-    str(ROOT / "packaging" / "ngrr_entry.py"),
-    "--onefile",
-    "--name", "ngrr",
-    "--distpath", str(ROOT / "dist"),
-    "--workpath", str(ROOT / "build" / "pyinstaller"),
-    "--specpath", str(ROOT / "build"),
-    "--collect-data", "ngrr",          # bundled library, base preset, docs
-    "--collect-submodules", "ngrr",
-    "--collect-all", "textual",        # textual loads widgets lazily and ships CSS
-    "--noconfirm",
-    "--clean",
-])
-exe = ROOT / "dist" / ("ngrr.exe" if sys.platform == "win32" else "ngrr")
-print(f"built {exe} for {platform.system()} {platform.machine()}")
+
+def pyinstaller() -> list[str]:
+    return [sys.executable, "-m", "PyInstaller", str(ENTRY), "--onefile", "--name", "ngrr",
+            "--distpath", str(ROOT / "dist"),
+            "--workpath", str(ROOT / "build" / "pyinstaller"),
+            "--specpath", str(ROOT / "build"),
+            "--collect-data", "ngrr",          # bundled library, base preset, docs
+            "--collect-submodules", "ngrr",
+            "--collect-all", "textual",        # textual loads widgets lazily and ships CSS
+            "--noconfirm", "--clean"]
+
+
+def nuitka() -> list[str]:
+    return [sys.executable, "-m", "nuitka", str(ENTRY), "--onefile",
+            "--output-dir=" + str(ROOT / "build" / "nuitka"),
+            "--output-filename=" + EXE,
+            "--include-package=ngrr", "--include-package-data=ngrr",
+            "--include-package=textual", "--include-package-data=textual",
+            "--include-package=rich",
+            # unpack once per version into the user cache instead of a new temp dir per run
+            "--onefile-tempdir-spec={CACHE_DIR}/ngrr/" + VERSION,
+            "--assume-yes-for-downloads", "--remove-output"]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tool", choices=["pyinstaller", "nuitka"], default="pyinstaller")
+    args = ap.parse_args()
+    (ROOT / "dist").mkdir(exist_ok=True)
+    start = time.monotonic()
+    subprocess.run(pyinstaller() if args.tool == "pyinstaller" else nuitka(), check=True)
+    if args.tool == "nuitka":
+        (ROOT / "build" / "nuitka" / EXE).replace(ROOT / "dist" / EXE)
+    took = time.monotonic() - start
+    print(f"built dist/{EXE} with {args.tool} in {took:.0f}s for {platform.system()} {platform.machine()}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,5 @@
 """ngrr: build Native Instruments Guitar Rig 7 presets (.ngrr) from text."""
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 from .builder import build, build_sheet, safe_filename, write_presets  # noqa: E402
 from .export import dumps_json, dumps_toml, presets_to_sheet  # noqa: E402

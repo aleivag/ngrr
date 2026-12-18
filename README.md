@@ -51,9 +51,13 @@ pipx install "ngrr[tui] @ git+https://github.com/aleivag/ngrr"   # or: pip insta
 uvx --from git+https://github.com/aleivag/ngrr ngrr --help        # run without installing
 ```
 
-Or download a **self-contained binary** (no Python needed, viewer included) for macOS,
-Linux or Windows from the [releases page](https://github.com/aleivag/ngrr/releases).
-On macOS, clear the quarantine flag the first time: `xattr -d com.apple.quarantine ngrr-macos-arm64`.
+From the [releases page](https://github.com/aleivag/ngrr/releases) you can also download:
+
+- **`ngrr.pyz`**: the whole tool in one ~50 KB file. Runs with any Python 3.11+:
+  `python3 ngrr.pyz build song.toml`. (`ngrr view` works if Textual is installed in that Python.)
+- **A self-contained binary** for macOS, Linux or Windows: no Python needed, viewer included,
+  15–30 MB. On macOS, clear the quarantine flag the first time:
+  `xattr -d com.apple.quarantine ngrr-macos-arm64`.
 
 ## Commands
 
@@ -72,7 +76,7 @@ On macOS, clear the quarantine flag the first time: `xattr -d com.apple.quaranti
 
 ## Sheets
 
-See **[the sheet format](src/ngrr/data/sheet-format.md)** (also `ngrr docs format`).
+See **[the sheet format](https://github.com/aleivag/ngrr/blob/main/src/ngrr/data/sheet-format.md)** (also `ngrr docs format`).
 In short:
 
 - Top-level keys describe the song (`title`, `artist`, `album`, `year`, `guitarist`,
@@ -102,7 +106,7 @@ The view shows each unit with its knobs as bars, percentages and clock positions
   ```
   Then ask: *"Make a Guitar Rig preset for Since I've Been Loving You and open a PR to guitar-rig-presets."*
 - **Any other agent** (Codex, Cursor, Gemini CLI ...): point it at
-  [`plugin/skills/guitar-rig-preset/SKILL.md`](plugin/skills/guitar-rig-preset/SKILL.md);
+  [`plugin/skills/guitar-rig-preset/SKILL.md`](https://github.com/aleivag/ngrr/blob/main/plugin/skills/guitar-rig-preset/SKILL.md);
   it's plain Markdown instructions.
 - **Chat-only AIs**: run `ngrr prompt "Since I've Been Loving You, Led Zeppelin"` and paste
   the output; it includes the format and the full component reference.
@@ -111,9 +115,9 @@ The view shows each unit with its knobs as bars, percentages and clock positions
 
 ngrr can only build components it has seen in a real preset: each has its own numeric id,
 parameter ids and XML layout. The bundled library is in
-[`src/ngrr/data/components/`](src/ngrr/data/components), one TOML file per component
+[`src/ngrr/data/components/`](https://github.com/aleivag/ngrr/tree/main/src/ngrr/data/components), one TOML file per component
 (category, description, parameter notes, known setups, and the XML block).
-The full reference is in [docs/components.md](docs/components.md).
+The full reference is in [docs/components.md](https://github.com/aleivag/ngrr/blob/main/docs/components.md).
 
 To add components, put them in a rack in Guitar Rig (any settings), save the preset, and:
 
@@ -161,9 +165,23 @@ python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
 .venv/bin/pytest
 .venv/bin/ngrr docs components > docs/components.md   # after changing the library
 python packaging/build_binary.py                      # self-contained binary in dist/
+python packaging/build_zipapp.py                      # dist/ngrr.pyz
 ```
 
-Releases: push a `vX.Y.Z` tag; GitHub Actions builds the binaries and a wheel.
+### Releasing
+
+1. Bump `__version__` in `src/ngrr/__init__.py` (CI refuses a tag that doesn't match).
+2. `git tag -a vX.Y.Z -m "ngrr X.Y.Z" && git push origin vX.Y.Z`
+
+GitHub Actions builds the binaries, `ngrr.pyz`, the wheel and sdist, and attaches them to a
+GitHub release. To also publish to PyPI (one-time setup):
+
+1. On pypi.org, under *Your projects > Publishing*, add a pending trusted publisher:
+   project `ngrr`, owner `aleivag`, repository `ngrr`, workflow `release.yml`, environment `pypi`.
+2. In this repository's settings, add the Actions variable `PUBLISH_PYPI` = `true`.
+
+The *Compare binaries* workflow (run it by hand) builds with PyInstaller and Nuitka on every
+OS and reports size and startup time.
 
 ## License
 

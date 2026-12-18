@@ -1,12 +1,12 @@
 """Human- and AI-readable documentation generated from the library."""
 from __future__ import annotations
 
-from pathlib import Path
+import importlib.resources
 
 from .library import Component, Library
 from .values import is_switch
 
-DATA = Path(__file__).resolve().parent / "data"
+DATA = importlib.resources.files("ngrr") / "data"
 
 
 def format_guide() -> str:

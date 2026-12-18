@@ -9,3 +9,5 @@ build/
 *.spec
 /out/
 examples/*.ngrr
+
+ngrr-self-test.svg

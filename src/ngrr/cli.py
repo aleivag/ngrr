@@ -262,10 +262,16 @@ def cmd_learn(args):
 
 def cmd_view(args):
     try:
-        from .tui import run
+        from .tui import run, self_test
     except ImportError as ex:          # textual is an optional dependency
         raise ValueError(f"the viewer needs Textual ({ex.name or ex}). "
                          "Install it with: pip install 'ngrr[tui]'") from None
+    if args.self_test:
+        n = self_test(args.file, _lib(args))
+        if n == 0:
+            raise ValueError("viewer self-test rendered nothing")
+        print(f"viewer OK: rendered {n} rack units")
+        return
     run(args.file, _lib(args), watch=not args.no_watch)
 
 
@@ -340,6 +346,7 @@ def parser() -> argparse.ArgumentParser:
     p = sub.add_parser("view", help="interactive terminal viewer (needs ngrr[tui])")
     p.add_argument("file", metavar="SHEET_OR_PRESET")
     p.add_argument("--no-watch", action="store_true", help="don't reload when the file changes")
+    p.add_argument("--self-test", action="store_true", help=argparse.SUPPRESS)
     p.set_defaults(fn=cmd_view)
     return ap
 
