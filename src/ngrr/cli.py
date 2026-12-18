@@ -251,13 +251,26 @@ def cmd_new(args):
 
 def cmd_learn(args):
     lib = _lib(args)
-    into = Path(args.into) if args.into else user_dir()
-    for f in args.files:
-        for line in lib.learn(Path(f), into, replace=args.replace, replace_base=args.replace_base):
+    into = None if args.dry_run else (Path(args.into) if args.into else user_dir())
+    before = set(lib.components)
+    rep = lib.learn_many([Path(f) for f in args.files], into, replace=args.replace,
+                         replace_base=args.replace_base)
+    if args.verbose or rep.files <= 5:
+        for line in rep.log:
             print(line)
+    for f, why in rep.failed[:20]:
+        print(f"  ! {f}: {why}", file=sys.stderr)
+    if len(rep.failed) > 20:
+        print(f"  ! ... and {len(rep.failed) - 20} more unreadable files", file=sys.stderr)
+    new = sorted(set(lib.components) - before)
+    routing = [n for n in new if lib.components[n].routing]
+    print(f"read {rep.files} presets ({len(rep.failed)} unreadable): {len(new)} new components"
+          + (f" ({len(routing)} split/container parts)" if routing else "")
+          + f", {sum(a for _, a in rep.updated)} new setups for known components")
     if lib.base is None:
         print("note: no empty preset learned yet; 'build' needs one (save an empty rack and learn it)")
-    print(f"library: {len(lib.components)} components; learned files written to {into}")
+    print(f"library: {len(lib.components)} components; "
+          + ("dry run, nothing written" if into is None else f"written to {into}"))
 
 
 def cmd_view(args):
@@ -337,10 +350,12 @@ def parser() -> argparse.ArgumentParser:
     p.set_defaults(fn=cmd_new)
 
     p = sub.add_parser("learn", help="learn new components from presets saved in Guitar Rig")
-    p.add_argument("files", nargs="+", metavar="PRESET.ngrr")
+    p.add_argument("files", nargs="+", metavar="PRESET_OR_DIR", help=".ngrr files or folders (scanned recursively)")
     p.add_argument("--into", metavar="DIR", help=f"library directory to write (default: {user_dir()})")
     p.add_argument("--replace", action="store_true", help="overwrite components already known")
     p.add_argument("--replace-base", action="store_true", help="overwrite the stored empty base")
+    p.add_argument("-n", "--dry-run", action="store_true", help="report what would be learned, write nothing")
+    p.add_argument("-v", "--verbose", action="store_true", help="list every component")
     p.set_defaults(fn=cmd_learn)
 
     p = sub.add_parser("view", help="interactive terminal viewer (needs ngrr[tui])")

@@ -50,3 +50,66 @@ def test_empty_preset_as_base(lib, tmp_path):
     new.learn(f, tmp_path / "lib")
     assert (tmp_path / "lib" / "base.ngrr").read_bytes() == lib.base
     assert Preset(new.base).units() == []
+
+
+def _preset_with(lib, tmp_path, name, components, version=None):
+    from ngrr import build_sheet, parse_sheet
+    (_, data), = build_sheet(parse_sheet({"preset": [{"name": name, "component": components}]}), lib)
+    if version:
+        data = data.replace(b'major-version="7" micro-version="2" minor-version="0"', version)
+    # re-encode only if the length is unchanged (version strings have equal length here)
+    f = tmp_path / f"{name}.ngrr"
+    f.write_bytes(data)
+    return f
+
+
+def test_learn_folder_dry_run_and_routing(lib, tmp_path):
+    src = tmp_path / "presets" / "sub"
+    src.mkdir(parents=True)
+    _preset_with(lib, src, "a", [{"type": "Skreamer"}, {"type": "Big Fuzz"}])
+    _preset_with(lib, src.parent, "b", [{"type": "Matched Cabinet Pro", "template": "Hot Solo+"}])
+    (src / "broken.ngrr").write_bytes(b"not a preset")
+    fresh = Library()
+    fresh.base = lib.base
+    rep = fresh.learn_many([tmp_path / "presets"], None)
+    assert rep.files == 2 and len(rep.failed) == 1
+    assert {n for n, *_ in rep.new} == {"Skreamer", "Big Fuzz", "Matched Cabinet Pro"}
+    assert fresh.components["Matched Cabinet Pro"].variants.keys() == {"Hot Solo+"}
+    assert not (tmp_path / "config").exists()           # dry run wrote nothing
+    with __import__("pytest").raises(ValueError, match="split racks"):
+        from ngrr.library import Component
+        from ngrr import build_sheet, parse_sheet
+        fresh.components["Split"] = Component(name="Split", id="1", xml=lib.components["Skreamer"].xml,
+                                              routing=True)
+        build_sheet(parse_sheet({"preset": [{"name": "x", "component": [{"type": "Split"}]}]}), fresh)
+
+
+def test_learn_prefers_newest_and_reads_nested():
+    from ngrr.library import _reindent, _walk
+    inner = '            <component id="15000" name="Skreamer" uuid="u2">\n              <parameter id="Pwr" name="On/Off" value="1"/>\n            </component>'
+    outer = ('      <component id="1" name="Container" uuid="u1">\n'
+             '        <component-gui>\n          <view component-template-bank="Factory" component-template-name="Big &amp; Loud" stored-view-mode="1" view-mode="1" visible="true"/>\n        </component-gui>\n'
+             + inner + '\n      </component>')
+    found = list(_walk(outer, top=True))
+    assert [(c.name, c.top) for c in found] == [("Container", True), ("Skreamer", False)]
+    assert found[0].template == "Big & Loud" and found[0].bank == "Factory"
+    assert found[1].xml.startswith('      <component id="15000"')
+    assert _reindent("      <x/>") == "      <x/>"
+
+
+def test_padded_xml_blob(lib):
+    """Some factory presets keep stale bytes after the main XML inside its blob."""
+    import struct
+    from ngrr import Preset, build_sheet, parse_sheet
+    from ngrr.container import Container
+    (_, data), = build_sheet(parse_sheet({"name": "pad", "components": [{"type": "Skreamer"}]}), lib)
+    c = Container(data)
+    (ms, me) = c.xml_spans()[1]
+    padded = c.rebuild([(me, me, b"   stale tail")])        # grows the blob, not the XML length
+    # undo the XML length growth so only the blob carries the padding
+    lmx = ms - 12
+    xl = struct.unpack_from("<I", padded, lmx + 8)[0]
+    padded = bytearray(padded)
+    struct.pack_into("<I", padded, lmx + 8, xl - len(b"   stale tail"))
+    p = Preset(bytes(padded))
+    assert p.units()[0].type == "Skreamer"

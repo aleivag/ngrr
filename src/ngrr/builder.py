@@ -76,6 +76,8 @@ def build(defn: PresetDef, lib: Library, when: datetime.datetime | None = None,
     for i, comp in enumerate(defn.components):
         label = f"{comp.type} (#{i + 1})"
         entry = lib.get(comp.type)
+        if entry.routing:
+            raise ValueError(f"{label}: split racks and containers can't be built from a sheet yet")
         blk = entry.xml
         _cid, _n, old_uuid = comp_header(blk)
         u = ids.uuid()

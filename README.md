@@ -124,7 +124,13 @@ To add components, put them in a rack in Guitar Rig (any settings), save the pre
 ```bash
 ngrr learn "my preset.ngrr"                       # into your user library (~/.config/ngrr/library)
 ngrr learn "my preset.ngrr" --into src/ngrr/data  # into the bundled library (for a pull request)
+ngrr learn -n ~/path/to/presets/                  # a whole folder, recursively; -n = report only
 ```
+
+Learning from a folder of presets (for example Guitar Rig's factory library) picks, for each
+component, the copy saved by the newest Guitar Rig version, reads components nested in
+containers and split racks, and collects every factory setup (`template`) it finds.
+Split-rack and container parts are recorded but can't be built from a sheet yet.
 
 Libraries are layered: bundled, then the user library, then `$NGRR_LIBRARY`, then `--library DIR`.
 

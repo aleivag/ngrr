@@ -59,13 +59,16 @@ class Container:
         return size
 
     def _find_blobs(self) -> None:
+        # An XML blob is: u64 blob size, " LMX", u32 version, u32 XML length, XML text.
+        # The blob can be larger than the XML: when Guitar Rig rewrites a preset with a
+        # shorter XML it may keep the old blob size, leaving stale bytes after the text.
         p = 0
         while True:
             p = self.data.find(b" LMX", p)
             if p < 0:
                 break
             blen, xlen = self.u64(p - 8), self.u32(p + 8)
-            if blen == xlen + 12 and self.data[p + 12:p + 17] == b"<?xml":
+            if blen >= xlen + 12 and self.data[p + 12:p + 17] == b"<?xml":
                 self.fields.append((p - 8, "<Q", p, p + blen))
                 self.fields.append((p + 8, "<I", p + 12, p + 12 + xlen))
             p += 4

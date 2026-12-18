@@ -70,11 +70,11 @@ def params_of(block: str) -> list[dict]:
 
 
 def comp_header(block: str) -> tuple[str, str, str]:
-    """(numeric id, name, uuid) of a component block."""
+    """(numeric id, name, uuid) of a component block. The name is XML-unescaped."""
     m = HEADER.search(block)
     if not m:
         raise ValueError("component block without a header")
-    return m.group(1), m.group(2), m.group(3)
+    return m.group(1), xml_unescape(m.group(2)), m.group(3)
 
 
 def set_params(block: str, values: dict, label: str) -> str:
