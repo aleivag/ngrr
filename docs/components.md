@@ -2,24 +2,24 @@
 
 Knobs take 0..1, "NN%" or a clock position ("2:00"; 7:00 = min, 12:00 = half, 5:00 = max). Switches take whole numbers (0, 1, 2 ...). `enabled = true/false` turns a unit on or off (the On/Off parameter). Baseline = the value used when a parameter is left out.
 
-Components in **Amplifiers**: AC Box, AC Box XV, Bass Invader, Bass Pro, Bass Rage, Chicago, Citrus, Cool Plex, Demon, Fire Breather, Fire Seeker, Gratifier, High White, Hot Plex, Hot Solo+, Jazz Amp, Jump, Lead 800, Plex, Rammfire, Reverb Delight, Super Fast 100, Twang Reverb, Tweed Delight, Tweedman, Ultrasonic, Van 51
-Components in **Cabinets & Mics**: Cabinet IR Loader, Cabinets & Mics, CabPanel, Control Room, Control Room Pro, Matched Cabinet, Matched Cabinet Pro
-Components in **Delay**: Delay Man, Grain Delay, PsycheDelay, Quad Delay, Replika GR, Replika Shimmer, Tape Echo, Traktor Delay, Twin Delay
-Components in **Distortion**: Big Fuzz, Cat, Chainsaw, Dirt, Distortion, Driver, Fuzz, Gain Booster, Ivp Stomp, Kolor, MeZone, Mulholland Drive, Red Fuzz, Seattle Fuzz, Skreamer, Skreamer Deluxe, Sledgehammer, TransAmp, Treble Booster
-Components in **Dynamics**: Fast Comp, Limiter, Maximizer, Noise Gate, Noise Reduction, Solid Buscomp, Solid Dynamics, Stomp Compressor, Supercharger, Supercharger GT, Transient Master, Tube Compressor, VC 160, VC 2A, VC 76
-Components in **Equalizer**: Custom EQ, EQ Graphic, EQ Parametric, EQ Shelving, Solid EQ
-Components in **Filters & Wahs**: AutoFilter, Cry Wah, Doppel-Filter, Filterbank, Formant Filter, Peak Filter, Pro-Filter, Real Wah, Talk Wah, Wahwah
+Components in **Amplifiers**: AC Box, AC Box XV, Bass Invader, Bass Pro, Bass Rage, Chicago, Citrus, Cool Plex, Fire Breather, Fire Seeker, Gratifier, High White, Hot Plex, Hot Solo+, Jazz Amp, Jump, Lead 800, Plex, Rammfire, Reverb Delight, Super Fast 100, Twang Reverb, Tweed Delight, Tweedman, Ultrasonic, Van 51
+Components in **Cabinets**: Cabinet IR Loader, Control Room, Control Room Pro, Matched Cabinet, Matched Cabinet Pro
+Components in **Delay / Echo**: Delay Man, PsycheDelay, Quad Delay, Replika GR, Tape Echo, Traktor Delay, Twin Delay
+Components in **Distortion**: Big Fuzz, Bite, Cat, Chainsaw, Demon, Digital LoFi, Dirt, Distortion, Fuzz, Gain Booster, Ivp Stomp, Kolor, MeZone, Mulholland Drive, Red Fuzz, Seattle Fuzz, Skreamer, Skreamer Deluxe, Sledgehammer, TransAmp, Treble Booster
+Components in **Dynamics**: Fast Comp, Limiter, Maximizer, Noise Gate, Noise Reduction, Solid Buscomp, Solid Dynamics, Stomp Compressor, Supercharger, Supercharger GT, Transient Master, Tube Compressor, VC 160, VC 2A, VC 76, Volume Pedal
+Components in **EQ**: Custom EQ, EQ Graphic, EQ Parametric, EQ Shelving, Solid EQ
+Components in **Filters**: AutoFilter, Cry Wah, Doppel-Filter, Driver, Filterbank, Formant Filter, Peak Filter, Pro-Filter, Real Wah, Talk Wah, Wahwah
+Components in **Legacy**: Cabinets & Mics, CabPanel
 Components in **Modifiers**: Analog Sequencer, Envelope, Input Level, LFO, Step Sequencer
-Components in **Modulation**: Choral, Electric Lady, Ensemble, Flair, Flanger, Phaser Nine, Phasis, Ring Modulator, Ringmod, Rotator, Stereo Tune, Stoned Phaser, Tape Wobble, Tremolo, Vintage Vibrato
-Components in **Pitch**: Harmonic Synthesizer, Oktaver, Pitch Pedal
-Components in **Reverb**: IceVerb, Little Reflektor, Octaverb, Raum, RC 24, RC 48, Reflektor, Spring Reverb, Studio Reverb, Traktor Reverb, Vintage Verb
+Components in **Modulation**: Choral, Electric Lady, Ensemble, Flair, Flanger, Freak, Phaser Nine, Phasis, Rotator, Stereo Tune, Stoned Phaser, Tape Wobble, Tremolo, Vintage Vibrato
+Components in **Pitch**: Harmonic Synthesizer, Oktaver, Pitch Pedal, Resochord, Transpose Stretch
+Components in **Reverb**: IceVerb, Little Reflektor, Octaverb, Raum, RC 24, RC 48, Reflektor, Replika Shimmer, Spring Reverb, Studio Reverb, Traktor Reverb, Vintage Verb
 Components in **Routing**: Container, CrossOver, CrossOver B, CrossOver Mix, Split, Split B, Split Mix, SplitMS, SplitMS B, SplitMS Mix
-Components in **Special FX**: Beat Slicer, Beatmasher, Bite, Digital LoFi, Freak, Gater, Noise Machine, Resochord, Reverse Grain, Transpose Stretch
-Components in **Tools**: Volume Pedal
+Components in **Special FX**: Beat Slicer, Beatmasher, Gater, Grain Delay, Noise Machine, Reverse Grain, Ring Modulator, Ringmod
 
 ## AC Box
 
-*Amplifiers*
+*Amplifiers*: British-style amp with a Normal channel and a Brilliant top-boost channel, plus tremolo. In the style of a Vox AC30.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -38,9 +38,9 @@ Components in **Tools**: Volume Pedal
 | Bias | knob | 0.960 |
 | GR5 Mode | switch | 0 |
 
-## AC Box XV
+## AC Box XV (shown in Guitar Rig as "AC BOX XV")
 
-*Amplifiers*
+*Amplifiers*: Hand-wired British-style tube amp with switchable vibrato or tremolo.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -87,9 +87,9 @@ Components in **Tools**: Volume Pedal
 | Mod Depth 3 | knob | 0.500 |
 | Mod Depth 4 | knob | 0.500 |
 
-## AutoFilter
+## AutoFilter (shown in Guitar Rig as "Auto Filter")
 
-*Filters & Wahs*
+*Filters*: Envelope filter: a multimode filter that follows your playing dynamics (auto-wah).
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -106,7 +106,7 @@ Components in **Tools**: Volume Pedal
 
 ## Bass Invader
 
-*Amplifiers*
+*Amplifiers*: Bass amp in a 1980s-90s style: sweet clean tones that can be pushed into distortion.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -124,7 +124,7 @@ Components in **Tools**: Volume Pedal
 
 ## Bass Pro
 
-*Amplifiers*
+*Amplifiers*: Gritty bass amp with a graphic EQ and Ultra Lo / Ultra Hi boosts. In the style of an Ampeg SVT.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -154,7 +154,7 @@ Components in **Tools**: Volume Pedal
 
 ## Bass Rage
 
-*Amplifiers*
+*Amplifiers*: Powerful 300-watt tube bass amp; can be used as a preamp or a power amp.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -169,9 +169,9 @@ Components in **Tools**: Volume Pedal
 | Volume | knob | 0.390 |
 | Output Selector | switch | 1 |
 
-## Beat Slicer
+## Beat Slicer (shown in Guitar Rig as "Traktor's Beat Slicer")
 
-*Special FX*
+*Special FX*: Captures a loop and replays its slices in rhythmic patterns.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -182,9 +182,9 @@ Components in **Tools**: Volume Pedal
 | Bar | switch | 0 |
 | Gate | switch | 0 |
 
-## Beatmasher
+## Beatmasher (shown in Guitar Rig as "Traktor's Beat Masher")
 
-*Special FX*
+*Special FX*: Captures a loop and rearranges it live: stutter, gate, repeat, reverse.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -197,7 +197,7 @@ Components in **Tools**: Volume Pedal
 
 ## Big Fuzz
 
-*Distortion*: Thick, sustaining fuzz modeled on the Electro-Harmonix Big Muff. Gilmour-style lead fuzz.
+*Distortion*: Thick, sustaining 1970s fuzz. In the style of an Electro-Harmonix Big Muff (Gilmour's lead fuzz).
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -210,7 +210,7 @@ Components in **Tools**: Volume Pedal
 
 ## Bite
 
-*Special FX*
+*Distortion*: Bit-depth and sample-rate reduction for lo-fi, old-sampler or video-game textures.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -229,7 +229,7 @@ Components in **Tools**: Volume Pedal
 
 ## Cabinet IR Loader
 
-*Cabinets & Mics*
+*Cabinets*: Loads your own impulse responses (cabinets or rooms), up to four, with mixing and EQ.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -302,7 +302,7 @@ Components in **Tools**: Volume Pedal
 
 ## Cabinets & Mics
 
-*Cabinets & Mics*: Guitar Rig 4-era cabinet. Prefer Matched Cabinet Pro or Control Room Pro.
+*Legacy*: Old cabinet, microphone and room emulation, kept for compatibility with older presets. Prefer Matched Cabinet Pro or Control Room Pro.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -310,7 +310,7 @@ Components in **Tools**: Volume Pedal
 
 ## CabPanel
 
-*Cabinets & Mics*: Guitar Rig 4-era cabinet. Prefer Matched Cabinet Pro or Control Room Pro.
+*Legacy*: Guitar Rig 4-era cabinet panel, kept for old presets. Prefer Matched Cabinet Pro or Control Room Pro.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -328,7 +328,7 @@ Components in **Tools**: Volume Pedal
 
 ## Cat
 
-*Distortion*
+*Distortion*: Dynamic, responsive distortion for blues and rock, rhythm or lead. In the style of a ProCo RAT.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -343,7 +343,7 @@ Components in **Tools**: Volume Pedal
 
 ## Chainsaw
 
-*Distortion*
+*Distortion*: Buzzing, aggressive 1980s distortion pedal voiced to sound like a British amp stack.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -355,7 +355,7 @@ Components in **Tools**: Volume Pedal
 
 ## Chicago
 
-*Amplifiers*
+*Amplifiers*: Dirty, fuzzy 1950s-style amp for early rock and roll, or for roughing up other sounds.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -367,7 +367,7 @@ Components in **Tools**: Volume Pedal
 
 ## Choral
 
-*Modulation*
+*Modulation*: Chorus with four modes, from lush to clean, after 1970s-80s synth and rack choruses.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -384,7 +384,7 @@ Components in **Tools**: Volume Pedal
 
 ## Citrus
 
-*Amplifiers*
+*Amplifiers*: 120-watt British amp from clean to gritty distortion. In the style of an Orange head.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -429,7 +429,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Control Room
 
-*Cabinets & Mics*: Cabinet and microphone mixing room: blend up to 8 cab/mic channels with gain, pan, mute and solo per channel.
+*Cabinets*: Cabinet recorded with eight classic microphones at different positions, mixed and phase-aligned.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -474,7 +474,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Control Room Pro
 
-*Cabinets & Mics*
+*Cabinets*: Custom recording setup: up to eight channels, each with its own cabinet, microphone and position.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -574,7 +574,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Cool Plex
 
-*Amplifiers*
+*Amplifiers*: Clean, slightly saturated vintage British amp with two blendable channels. In the style of a Marshall Plexi.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -619,7 +619,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Cry Wah
 
-*Filters & Wahs*
+*Filters*: Classic wah pedal. In the style of a Dunlop Cry Baby.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -628,7 +628,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Custom EQ
 
-*Equalizer*
+*EQ*: Warm three-control EQ with a mid-scoop, after a popular vintage equalizer.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -639,7 +639,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Delay Man
 
-*Delay*: Analog bucket-brigade delay with chorus/vibrato, modeled on the Electro-Harmonix Deluxe Memory Man.
+*Delay / Echo*: Warm analog-style delay with built-in chorus and vibrato. In the style of an Electro-Harmonix Deluxe Memory Man.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -658,9 +658,9 @@ Contains nested components; only its top-level parameters can be set.
 | Vibrato Rate | knob | 0.500 |
 | Mute | switch | 0 |
 
-## Demon
+## Demon (shown in Guitar Rig as "Demon Distortion")
 
-*Amplifiers*
+*Distortion*: Sustaining, sharp hard-rock distortion pedal with a mid-scoop control.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -678,9 +678,9 @@ Contains nested components; only its top-level parameters can be set.
 | Treble Freq | knob | 0.500 |
 | Bright | knob | 0.394 |
 
-## Digital LoFi
+## Digital LoFi (shown in Guitar Rig as "Traktor's Digital LoFi")
 
-*Special FX*
+*Distortion*: Degrades the signal by lowering sample rate and bit depth.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -692,7 +692,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Dirt
 
-*Distortion*
+*Distortion*: Two diode-clipping distortion stages with selectable modes, routing and wave folding.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -715,7 +715,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Distortion
 
-*Distortion*
+*Distortion*: Classic distortion pedal with tone controls. In the style of a Boss DS-1.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -729,7 +729,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Doppel-Filter
 
-*Filters & Wahs*
+*Filters*: Dual stereo synth filter with morphing modes, self-oscillation and FM.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -752,7 +752,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Driver
 
-*Distortion*
+*Filters*: Distortion plus a state-variable filter with envelope and audio-rate modulation, for unusual tones.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -782,7 +782,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Electric Lady
 
-*Modulation*
+*Modulation*: Flanger from subtle to jet-plane sweeps, with a static filter mode. In the style of an Electro-Harmonix Electric Mistress.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -797,7 +797,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Ensemble
 
-*Modulation*
+*Modulation*: Rich chorus and vibrato with detuned voices, after a classic chorus unit.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -830,9 +830,9 @@ Contains nested components; only its top-level parameters can be set.
 | Mod Depth 4 | knob | 0.500 |
 | Sidechain | switch | 0 |
 
-## EQ Graphic
+## EQ Graphic (shown in Guitar Rig as "Equalizer Graphic")
 
-*Equalizer*
+*EQ*: Eight-band graphic EQ with adjustable range and frequencies.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -849,9 +849,9 @@ Contains nested components; only its top-level parameters can be set.
 | Band 7 | knob | 0.500 |
 | Band 8 | knob | 0.534 |
 
-## EQ Parametric
+## EQ Parametric (shown in Guitar Rig as "Equalizer Parametric")
 
-*Equalizer*
+*EQ*: Two-band parametric EQ (frequency, gain, Q).
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -863,9 +863,9 @@ Contains nested components; only its top-level parameters can be set.
 | Gain 2 | knob | 0.435 |
 | Q 2 | knob | 0.500 |
 
-## EQ Shelving
+## EQ Shelving (shown in Guitar Rig as "Equalizer Shelving")
 
-*Equalizer*
+*EQ*: Two-band shelving EQ for low and high boost or cut.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -877,7 +877,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Fast Comp
 
-*Dynamics*
+*Dynamics*: Fast-reacting compressor for percussive, transient-heavy playing.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -888,7 +888,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Filterbank
 
-*Filters & Wahs*
+*Filters*: Eight pairs of resonant band-pass filters for sculpting the spectrum.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -910,7 +910,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Fire Breather
 
-*Amplifiers*
+*Amplifiers*: Modern amp with a tight, clear low end; covers blues to metal.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -924,7 +924,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Fire Seeker
 
-*Amplifiers*
+*Amplifiers*: Hand-wired American boutique amp, companion to the Fire Breather, with a similar range.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -938,7 +938,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Flair
 
-*Modulation*
+*Modulation*: Flanger with standard, through-zero and scan modes.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -961,9 +961,9 @@ Contains nested components; only its top-level parameters can be set.
 | Denominator | switch | 2 |
 | Amount | knob | 0.635 |
 
-## Flanger
+## Flanger (shown in Guitar Rig as "Flanger Chorus")
 
-*Modulation*
+*Modulation*: Delay-based chorus, vibrato and flanger.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -974,9 +974,9 @@ Contains nested components; only its top-level parameters can be set.
 | Width | knob | 0.500 |
 | Spread | switch | 1 |
 
-## Formant Filter
+## Formant Filter (shown in Guitar Rig as "Traktor's Formant Filter")
 
-*Filters & Wahs*
+*Filters*: Adds vowel-like formant characters to the sound.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -988,7 +988,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Freak
 
-*Special FX*
+*Modulation*: Ring and amplitude modulation with frequency shifting, for metallic or tremolo textures.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1014,7 +1014,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Fuzz
 
-*Distortion*
+*Distortion*: Harmonically rich 1960s fuzz for lead and vintage rhythm. In the style of a Fuzz Face.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1026,15 +1026,15 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Gain Booster
 
-*Distortion*
+*Distortion*: Simple clean boost: push an amp into overdrive or lift a weak signal anywhere in the rack.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
 | Boost | knob | 0.215 |
 
-## Gater
+## Gater (shown in Guitar Rig as "Traktor's Gater")
 
-*Special FX*
+*Special FX*: Rhythmically mutes the sound (gating); can also generate rhythmic noise.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1049,7 +1049,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Grain Delay
 
-*Delay*
+*Special FX*: Granular delay that slices the sound into grains, pitch-shifts and stretches them.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1072,7 +1072,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Gratifier
 
-*Amplifiers*: High-gain modern amp modeled on the Mesa/Boogie Dual Rectifier.
+*Amplifiers*: Four-channel American high-gain head, clean to heavy. In the style of a Mesa/Boogie Dual Rectifier.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1092,7 +1092,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Harmonic Synthesizer
 
-*Pitch*
+*Pitch*: Tracks your pitch and adds synth-like voices controlled by your playing.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1112,7 +1112,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## High White
 
-*Amplifiers*: Loud, clean-headroom British amp modeled on the Hiwatt DR103 (Normal and Brilliant channels). Classic David Gilmour / Pete Townshend amp.
+*Amplifiers*: Loud British amp with a clean Normal and an aggressive Brilliant channel; lots of clean headroom. In the style of a Hiwatt DR103 (David Gilmour, Pete Townshend).
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1132,7 +1132,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Hot Plex
 
-*Amplifiers*
+*Amplifiers*: Vintage British amp with extra gain for strong distortion; two blendable channels. A hotter Plexi style.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1151,7 +1151,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Hot Solo+
 
-*Amplifiers*: Hot-rodded lead amp modeled on the Soldano SLO-100. Channel 0 = Normal, 1 = Overdrive.
+*Amplifiers*: Two-channel lead amp: low-gain Normal and high-gain Overdrive (Channel 0/1) for modern rock. In the style of a Soldano SLO-100.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1171,9 +1171,9 @@ Contains nested components; only its top-level parameters can be set.
 | Response | knob | 0.500 |
 | Bias | knob | 0.500 |
 
-## IceVerb
+## IceVerb (shown in Guitar Rig as "Iceverb")
 
-*Reverb*
+*Reverb*: Colorful reverb with a resonant pre-filter and freeze.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1201,9 +1201,9 @@ Contains nested components; only its top-level parameters can be set.
 | Mod Depth 4 | knob | 0.500 |
 | Sidechain | switch | 0 |
 
-## Ivp Stomp
+## Ivp Stomp (shown in Guitar Rig as "IVP Stomp")
 
-*Distortion*
+*Distortion*: Saturated preamp-style distortion with bass and treble, after a classic rack preamp.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1215,7 +1215,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Jazz Amp
 
-*Amplifiers*
+*Amplifiers*: Warm, very clean amp with built-in vibrato or chorus. In the style of a Roland JC-120.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1231,7 +1231,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Jump
 
-*Amplifiers*
+*Amplifiers*: Early-1980s British amp, a smoother variant of the Lead 800 with two gain modes.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1251,7 +1251,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Kolor
 
-*Distortion*
+*Distortion*: Ten distortion and saturation algorithms with a flexible EQ and a bass saver.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1272,7 +1272,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Lead 800
 
-*Amplifiers*
+*Amplifiers*: Vintage British amp for bright, edgy rock and lead tones. In the style of a Marshall JCM800.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1311,7 +1311,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Limiter
 
-*Dynamics*
+*Dynamics*: Fast, high-ratio limiter to stop clipping or to squash the sound.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1322,7 +1322,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Little Reflektor
 
-*Reverb*
+*Reverb*: Zero-latency convolution reverb with eight spaces.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1334,7 +1334,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Matched Cabinet
 
-*Cabinets & Mics*
+*Cabinets*: Cabinet matched to the amps, with an A/B microphone blend and room control.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1346,7 +1346,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Matched Cabinet Pro
 
-*Cabinets & Mics*: Cabinet that can be matched to each amp: set Cabinet to the number listed for your amp (see the Cabinet note).
+*Cabinets*: Cabinet matched to the amps, with a virtual room and a cabinet/room blend. Set Cabinet to the number listed for your amp (see the Cabinet note).
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1358,7 +1358,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Maximizer
 
-*Dynamics*
+*Dynamics*: Transparent loudness limiter for peak control (iZotope IRC).
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1368,9 +1368,9 @@ Contains nested components; only its top-level parameters can be set.
 | Character | knob | 2.000 |
 | Link Ceiling Threshold | switch | 0 |
 
-## MeZone
+## MeZone (shown in Guitar Rig as "Mezone")
 
-*Distortion*
+*Distortion*: Metal distortion with pre and post tone controls. In the style of a Boss Metal Zone.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1386,9 +1386,9 @@ Contains nested components; only its top-level parameters can be set.
 | Pre Mid Freq | knob | 0.320 |
 | Pre Treble | knob | 0.311 |
 
-## Mulholland Drive
+## Mulholland Drive (shown in Guitar Rig as "Traktor's Mulholland Drive")
 
-*Distortion*
+*Distortion*: Two overdrive stages with feedback, which can turn into a sound generator.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1401,7 +1401,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Noise Gate
 
-*Dynamics*
+*Dynamics*: Silences the signal when you're not playing.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1412,7 +1412,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Noise Machine
 
-*Special FX*
+*Special FX*: Adds looped lo-fi noise and hum (tape, VHS, vinyl, mains hum).
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1434,7 +1434,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Noise Reduction
 
-*Dynamics*
+*Dynamics*: Reduces hiss and noise, filtering more when the instrument is quiet.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1444,7 +1444,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Octaverb
 
-*Reverb*
+*Reverb*: Reverb built from the early reflections of eight room shapes.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1462,7 +1462,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Oktaver
 
-*Pitch*
+*Pitch*: Adds one and two octaves below what you play.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1475,9 +1475,9 @@ Contains nested components; only its top-level parameters can be set.
 | Freq 2 | knob | 0.500 |
 | Res 2 | knob | 0.500 |
 
-## Peak Filter
+## Peak Filter (shown in Guitar Rig as "Traktor's Peak Filter")
 
-*Filters & Wahs*
+*Filters*: Boosts or notches a frequency band with resonance and limiting.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1487,9 +1487,9 @@ Contains nested components; only its top-level parameters can be set.
 | Mix | knob | 1.000 |
 | Kill | switch | 0 |
 
-## Phaser Nine
+## Phaser Nine (shown in Guitar Rig as "Phaser 9")
 
-*Modulation*: Classic phaser modeled on the MXR Phase 90 family, with extra controls.
+*Modulation*: Classic phaser. In the style of an MXR Phase 90.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1505,7 +1505,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Phasis
 
-*Modulation*
+*Modulation*: Phaser with scalable all-pass filters for dramatic peaks and notches.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1528,7 +1528,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Pitch Pedal
 
-*Pitch*
+*Pitch*: Pitch shifting for transposing, harmonies and manual pitch bends (whammy-style).
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1543,7 +1543,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Plex
 
-*Amplifiers*
+*Amplifiers*: Vintage British amp with two blendable channels; classic rock crunch when pushed. In the style of a Marshall Plexi.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1563,7 +1563,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Pro-Filter
 
-*Filters & Wahs*
+*Filters*: Rich synth-style filter, after the filter of NI's Pro-53.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1572,9 +1572,9 @@ Contains nested components; only its top-level parameters can be set.
 | Slope | knob | 0.745 |
 | Mode | knob | 1.000 |
 
-## PsycheDelay
+## PsycheDelay (shown in Guitar Rig as "Psyche Delay")
 
-*Delay*
+*Delay / Echo*: Stereo delay for ambient echoes and 1960s-style reverse (backwards tape) effects.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1593,7 +1593,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Quad Delay
 
-*Delay*
+*Delay / Echo*: Four stereo delay stages with modulation for lively, complex echoes.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1612,7 +1612,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Rammfire
 
-*Amplifiers*
+*Amplifiers*: Four-channel high-gain head with a tube power amp, from Richard Z. Kruspe's (Rammstein) rig.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1632,7 +1632,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Raum
 
-*Reverb*
+*Reverb*: Modern reverb with three algorithms, predelay feedback, freeze and modulation.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1658,7 +1658,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## RC 24
 
-*Reverb*
+*Reverb*: Warm vintage digital reverb with modulation. In the style of a Lexicon 224.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1679,7 +1679,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## RC 48
 
-*Reverb*
+*Reverb*: Vintage digital hall and room reverb with echo shaping. In the style of a Lexicon 480L.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1716,7 +1716,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Real Wah
 
-*Filters & Wahs*
+*Filters*: Wah pedal after a custom late-1990s design.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1725,7 +1725,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Red Fuzz
 
-*Distortion*
+*Distortion*: Classic fuzz with three flavors, from broken-circuit sputter to modern fuzz.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1736,7 +1736,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Reflektor
 
-*Reverb*
+*Reverb*: Convolution reverb with hundreds of real spaces and reverse options.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1763,7 +1763,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Replika GR
 
-*Delay*: Native Instruments' Replika delay: modern, analog (BBD), tape, diffusion and vintage-digital styles.
+*Delay / Echo*: Versatile delay with five styles: Modern, Analog (bucket brigade), Vintage Digital, Tape and Diffusion.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1807,7 +1807,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Replika Shimmer
 
-*Delay*
+*Reverb*: Delay with pitch shifting and diffusion for shimmer reverb sounds.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1831,7 +1831,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Resochord
 
-*Special FX*
+*Pitch*: Six tuned comb filters for resonances, chords and chorusing.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1849,7 +1849,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Reverb Delight
 
-*Amplifiers*
+*Amplifiers*: Hand-wired Californian amp with spring reverb and tremolo; clear and versatile.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1867,9 +1867,9 @@ Contains nested components; only its top-level parameters can be set.
 | Tremolo Sag | knob | 0.675 |
 | Tempo Sync | switch | 0 |
 
-## Reverse Grain
+## Reverse Grain (shown in Guitar Rig as "Traktor's Reverse Grain")
 
-*Special FX*
+*Special FX*: Captures a loop and plays it back granularly: reverse, pitch, grain size, speed.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1882,7 +1882,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Ring Modulator
 
-*Modulation*
+*Special FX*: Ring and phase modulation for metallic sidebands or tremolo.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1896,9 +1896,9 @@ Contains nested components; only its top-level parameters can be set.
 | Rate | knob | 0.371 |
 | Edge | knob | 0.500 |
 
-## Ringmod
+## Ringmod (shown in Guitar Rig as "Traktor's Ringmod")
 
-*Modulation*
+*Special FX*: Modulates the sound with an oscillator, from soft AM to harsh, metallic ring modulation.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1909,7 +1909,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Rotator
 
-*Modulation*: Rotating speaker (Leslie) simulation. Speed switch selects slow/fast.
+*Modulation*: Rotating speaker (Leslie) for organ-style tremolo and Doppler swirl. Speed switch: slow/fast.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1930,7 +1930,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Seattle Fuzz
 
-*Distortion*
+*Distortion*: Intense fuzz with an optional diode clipping stage.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1941,7 +1941,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Skreamer
 
-*Distortion*: Mid-boosting overdrive modeled on the Ibanez Tube Screamer. Often used as a clean boost in front of an amp.
+*Distortion*: Mid-focused overdrive for rhythm and smooth leads, often used as a boost in front of an amp. In the style of an Ibanez Tube Screamer.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1955,7 +1955,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Skreamer Deluxe
 
-*Distortion*
+*Distortion*: Mid-boosted overdrive with Classic, LED and EQ modes, the kind popularized by Stevie Ray Vaughan.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1970,7 +1970,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Sledgehammer
 
-*Distortion*
+*Distortion*: Intense overdrive or distortion that cuts through a mix.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -1983,9 +1983,9 @@ Contains nested components; only its top-level parameters can be set.
 | Freq | knob | 0.323 |
 | Mode | switch | 0 |
 
-## Solid Buscomp
+## Solid Buscomp (shown in Guitar Rig as "Solid Bus Comp")
 
-*Dynamics*
+*Dynamics*: Stereo bus compressor with parallel mix. In the style of an SSL bus compressor.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2001,7 +2001,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Solid Dynamics
 
-*Dynamics*
+*Dynamics*: Channel compressor plus gate/expander with parallel mix. In the style of an SSL channel strip.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2024,7 +2024,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Solid EQ
 
-*Equalizer*
+*EQ*: Console channel EQ with four bands and high/low-pass filters. In the style of an SSL channel EQ.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2098,7 +2098,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Spring Reverb
 
-*Reverb*
+*Reverb*: Spring reverb with the sound of a vintage guitar amp's springs.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2148,7 +2148,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Stereo Tune
 
-*Modulation*
+*Modulation*: Stereo widener that slightly detunes left and right for a broad image.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2159,7 +2159,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Stomp Compressor
 
-*Dynamics*
+*Dynamics*: Clean compressor pedal that evens out dynamics without changing the tone.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2172,7 +2172,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Stoned Phaser
 
-*Modulation*
+*Modulation*: Swirling, psychedelic 1970s phaser. In the style of an Electro-Harmonix Small Stone.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2189,7 +2189,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Studio Reverb
 
-*Reverb*: Studio-quality algorithmic reverb (rooms, halls, plates).
+*Reverb*: Straightforward studio reverb for natural rooms, halls and plates.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2203,7 +2203,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Super Fast 100
 
-*Amplifiers*
+*Amplifiers*: Hand-built American tube amp with high-gain and clean channels for rock and metal.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2222,7 +2222,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Supercharger
 
-*Dynamics*
+*Dynamics*: Strong, easy compressor with saturation and punch.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2236,7 +2236,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Supercharger GT
 
-*Dynamics*
+*Dynamics*: Advanced tube-style compressor with saturation and character modes.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2256,7 +2256,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Talk Wah
 
-*Filters & Wahs*
+*Filters*: Vowel-like wah that imitates a talk box.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2268,7 +2268,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Tape Echo
 
-*Delay*: Tape echo with two playback heads, wow/flutter, and a built-in spring reverb.
+*Delay / Echo*: Tape delay with two playback heads, wow and flutter, and a built-in spring reverb.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2297,7 +2297,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Tape Wobble
 
-*Modulation*
+*Modulation*: Lo-fi tape emulation: wow, flutter, saturation and hiss.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2310,9 +2310,9 @@ Contains nested components; only its top-level parameters can be set.
 | Saturation | knob | 0.150 |
 | Mix | knob | 1.000 |
 
-## Traktor Delay
+## Traktor Delay (shown in Guitar Rig as "Traktor's Delay")
 
-*Delay*
+*Delay / Echo*: Simple delay with freeze, tempo sync and stereo spread.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2325,9 +2325,9 @@ Contains nested components; only its top-level parameters can be set.
 | Mute | switch | 0 |
 | Spread | switch | 1 |
 
-## Traktor Reverb
+## Traktor Reverb (shown in Guitar Rig as "Traktor's Reverb")
 
-*Reverb*
+*Reverb*: Reverb with freeze, extra-large sizes and low/high-pass filters.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2340,7 +2340,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## TransAmp
 
-*Distortion*
+*Distortion*: Overdrive with selectable amp voicings and optional cabinet/mic emulation. In the style of a Tech 21 SansAmp.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2357,7 +2357,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Transient Master
 
-*Dynamics*
+*Dynamics*: Shapes attack and sustain independently of level.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2367,9 +2367,9 @@ Contains nested components; only its top-level parameters can be set.
 | Clip | knob | 1.000 |
 | Smooth | knob | 0.500 |
 
-## Transpose Stretch
+## Transpose Stretch (shown in Guitar Rig as "Traktor's Transpose Stretch")
 
-*Special FX*
+*Pitch*: Granular effect that pitch-shifts and time-stretches a captured loop.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2382,7 +2382,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Treble Booster
 
-*Distortion*: Germanium treble booster modeled on the Dallas Rangemaster. Pushes the amp and brightens the tone.
+*Distortion*: Treble booster that tightens the low end and pushes the amp (Brian May, Eric Clapton). In the style of a Dallas Rangemaster.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2391,7 +2391,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Tremolo
 
-*Modulation*
+*Modulation*: Tremolo: pulsing volume or stereo panning.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2405,7 +2405,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Tube Compressor
 
-*Dynamics*: Tube-style compressor for sustain and evening out dynamics.
+*Dynamics*: Warm compressor with tube saturation, for sustain and smoother dynamics.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2422,7 +2422,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Twang Reverb
 
-*Amplifiers*
+*Amplifiers*: 1960s American tube amp with reverb and vibrato: sparkling cleans and crunchy rhythm. In the style of a Fender Twin Reverb.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2447,7 +2447,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Tweed Delight
 
-*Amplifiers*
+*Amplifiers*: Simple three-knob American amp, thick cleans to blues overdrive. In the style of a Fender Tweed Deluxe.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2463,7 +2463,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Tweedman
 
-*Amplifiers*
+*Amplifiers*: Two-channel 1950s American amp originally meant for bass, raw vintage sound. In the style of a Fender Bassman.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2483,7 +2483,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Twin Delay
 
-*Delay*: Stereo delay with independent left/right time, level and feedback.
+*Delay / Echo*: Two parallel delays, one per stereo side, for ping-pong style echoes.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2504,7 +2504,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Ultrasonic
 
-*Amplifiers*
+*Amplifiers*: Modern boutique high-gain amp covering a wide range of contemporary tones.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2525,7 +2525,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Van 51
 
-*Amplifiers*
+*Amplifiers*: High-gain amp with raw, edgy tones for heavy music. In the style of a Peavey 5150.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2550,7 +2550,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## VC 160
 
-*Dynamics*
+*Dynamics*: Simple three-knob 1970s compressor with parallel mix. In the style of a dbx 160.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2564,7 +2564,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## VC 2A
 
-*Dynamics*
+*Dynamics*: Smooth two-knob 1960s optical compressor with Comp and Limit modes. In the style of a Teletronix LA-2A.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2578,7 +2578,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## VC 76
 
-*Dynamics*
+*Dynamics*: Fast 1960s FET compressor with ratio buttons, including 'all buttons in'. In the style of a UREI 1176.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2593,7 +2593,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Vintage Verb
 
-*Reverb*
+*Reverb*: Eight classic plate and spring reverb presets.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2603,7 +2603,7 @@ Contains nested components; only its top-level parameters can be set.
 
 ## Vintage Vibrato
 
-*Modulation*
+*Modulation*: Organ-style vibrato and chorus (scanner vibrato).
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2616,9 +2616,9 @@ Contains nested components; only its top-level parameters can be set.
 | Width | knob | 0.250 |
 | Mix | knob | 1.000 |
 
-## Volume Pedal
+## Volume Pedal (shown in Guitar Rig as "Volume")
 
-*Tools*
+*Dynamics*: Volume control for boosting or cutting level anywhere in the rack, or for swells.
 
 | Parameter | Kind | Baseline |
 |---|---|---|
@@ -2627,9 +2627,9 @@ Contains nested components; only its top-level parameters can be set.
 | Min | knob | 0.500 |
 | Half | knob | 0.500 |
 
-## Wahwah
+## Wahwah (shown in Guitar Rig as "Wah Wah")
 
-*Filters & Wahs*
+*Filters*: Wah pedal with detailed tuning of its sweep and resonance.
 
 | Parameter | Kind | Baseline |
 |---|---|---|

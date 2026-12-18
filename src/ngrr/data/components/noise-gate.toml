@@ -3,7 +3,7 @@
 name = "Noise Gate"
 id = "19000"
 category = "Dynamics"
-description = ""
+description = "Silences the signal when you're not playing."
 source = "MS Heavy Recto 800.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.2"

@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Matched Cabinet"
 id = "88000"
-category = "Cabinets & Mics"
-description = ""
+category = "Cabinets"
+description = "Cabinet matched to the amps, with an A/B microphone blend and room control."
 source = "OFL.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.0"

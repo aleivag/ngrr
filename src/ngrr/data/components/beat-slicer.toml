@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "Beat Slicer"
+display_name = "Traktor's Beat Slicer"
 id = "117000"
 category = "Special FX"
-description = ""
+description = "Captures a loop and replays its slices in rhythmic patterns."
 source = "SD Marry Drums.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

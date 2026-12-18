@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "Demon"
+display_name = "Demon Distortion"
 id = "44000"
-category = "Amplifiers"
-description = ""
+category = "Distortion"
+description = "Sustaining, sharp hard-rock distortion pedal with a mid-scoop control."
 source = "SD Muzzy.ngrr"
 edition_tags = ["Guitar Rig 4"]
 gr_version = "7.0.1"

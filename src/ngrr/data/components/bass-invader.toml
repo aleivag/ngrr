@@ -3,7 +3,7 @@
 name = "Bass Invader"
 id = "150000"
 category = "Amplifiers"
-description = ""
+description = "Bass amp in a 1980s-90s style: sweet clean tones that can be pushed into distortion."
 source = "SD Muzzy.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

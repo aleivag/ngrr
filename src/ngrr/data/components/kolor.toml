@@ -3,7 +3,7 @@
 name = "Kolor"
 id = "173000"
 category = "Distortion"
-description = ""
+description = "Ten distortion and saturation algorithms with a flexible EQ and a bass saver."
 source = "Fireplace Chill.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

@@ -3,7 +3,7 @@
 name = "Supercharger"
 id = "159000"
 category = "Dynamics"
-description = ""
+description = "Strong, easy compressor with saturation and punch."
 source = "MS Stompy Wavy Direct.ngrr"
 edition_tags = ["Guitar Rig 4"]
 gr_version = "7.0.1"

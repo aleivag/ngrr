@@ -3,7 +3,7 @@
 name = "Gratifier"
 id = "16000"
 category = "Amplifiers"
-description = "High-gain modern amp modeled on the Mesa/Boogie Dual Rectifier."
+description = "Four-channel American high-gain head, clean to heavy. In the style of a Mesa/Boogie Dual Rectifier."
 source = "b2333d85-Carlos_in_Europe_1.ngrr"
 gr_version = "7.1.0"
 seen = 51

@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Cabinets & Mics"
 id = "11000"
-category = "Cabinets & Mics"
-description = "Guitar Rig 4-era cabinet. Prefer Matched Cabinet Pro or Control Room Pro."
+category = "Legacy"
+description = "Old cabinet, microphone and room emulation, kept for compatibility with older presets. Prefer Matched Cabinet Pro or Control Room Pro."
 source = "FD Tense Tides.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "6.0.4"

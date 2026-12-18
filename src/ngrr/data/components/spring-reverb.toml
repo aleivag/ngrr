@@ -3,7 +3,7 @@
 name = "Spring Reverb"
 id = "27000"
 category = "Reverb"
-description = ""
+description = "Spring reverb with the sound of a vintage guitar amp's springs."
 source = "Indie Fuzz Lead.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

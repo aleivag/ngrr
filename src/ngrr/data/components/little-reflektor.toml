@@ -3,7 +3,7 @@
 name = "Little Reflektor"
 id = "126000"
 category = "Reverb"
-description = ""
+description = "Zero-latency convolution reverb with eight spaces."
 source = "Transition Sweeper.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

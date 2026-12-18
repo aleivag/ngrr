@@ -3,7 +3,7 @@
 name = "Ensemble"
 id = "29000"
 category = "Modulation"
-description = ""
+description = "Rich chorus and vibrato with detuned voices, after a classic chorus unit."
 source = "MD PRESET 2.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

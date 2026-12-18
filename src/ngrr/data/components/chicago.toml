@@ -3,7 +3,7 @@
 name = "Chicago"
 id = "152000"
 category = "Amplifiers"
-description = ""
+description = "Dirty, fuzzy 1950s-style amp for early rock and roll, or for roughing up other sounds."
 source = "SD Animorphs.ngrr"
 edition_tags = ["Guitar Rig 4"]
 gr_version = "7.0.1"

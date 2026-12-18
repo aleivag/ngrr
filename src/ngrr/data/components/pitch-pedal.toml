@@ -3,7 +3,7 @@
 name = "Pitch Pedal"
 id = "37000"
 category = "Pitch"
-description = ""
+description = "Pitch shifting for transposing, harmonies and manual pitch bends (whammy-style)."
 source = "MD PRESET 2.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

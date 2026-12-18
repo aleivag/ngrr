@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "Flanger"
+display_name = "Flanger Chorus"
 id = "28000"
 category = "Modulation"
-description = ""
+description = "Delay-based chorus, vibrato and flanger."
 source = "MD PRESET 1.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

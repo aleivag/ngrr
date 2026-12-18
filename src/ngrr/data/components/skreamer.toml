@@ -3,7 +3,7 @@
 name = "Skreamer"
 id = "15000"
 category = "Distortion"
-description = "Mid-boosting overdrive modeled on the Ibanez Tube Screamer. Often used as a clean boost in front of an amp."
+description = "Mid-focused overdrive for rhythm and smooth leads, often used as a boost in front of an amp. In the style of an Ibanez Tube Screamer."
 source = "5492f6e5-europa.ngrr"
 gr_version = "7.1.0"
 seen = 153

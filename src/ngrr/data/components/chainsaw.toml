@@ -3,7 +3,7 @@
 name = "Chainsaw"
 id = "165000"
 category = "Distortion"
-description = ""
+description = "Buzzing, aggressive 1980s distortion pedal voiced to sound like a British amp stack."
 source = "Full-On Chainsaw.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

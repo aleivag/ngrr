@@ -3,7 +3,7 @@
 name = "Electric Lady"
 id = "74000"
 category = "Modulation"
-description = ""
+description = "Flanger from subtle to jet-plane sweeps, with a static filter mode. In the style of an Electro-Harmonix Electric Mistress."
 source = "Space Cowboy.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

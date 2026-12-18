@@ -135,3 +135,10 @@ def test_layers_merge(tmp_path):
     got = lib.components["High White"]
     assert got.category == hw.category and got.description == hw.description
     assert "Mine" in got.variants
+
+
+def test_display_names(lib):
+    assert lib.get("Traktor's Beat Masher").name == "Beatmasher"
+    assert lib.get("phaser 9").name == "Phaser Nine"
+    assert lib.get("Psyche Delay").name == "PsycheDelay"
+    assert lib.get("hot solo+").name == "Hot Solo+"

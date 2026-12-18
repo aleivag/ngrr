@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "Volume Pedal"
+display_name = "Volume"
 id = "14000"
-category = "Tools"
-description = ""
+category = "Dynamics"
+description = "Volume control for boosting or cutting level anywhere in the rack, or for swells."
 source = "NH Nick's Stereo Lead.ngrr"
 edition_tags = ["Guitar Rig 4"]
 gr_version = "7.0.1"

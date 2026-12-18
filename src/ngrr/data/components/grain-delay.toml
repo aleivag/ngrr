@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Grain Delay"
 id = "94000"
-category = "Delay"
-description = ""
+category = "Special FX"
+description = "Granular delay that slices the sound into grains, pitch-shifts and stretches them."
 source = "Solo From Another Planet.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

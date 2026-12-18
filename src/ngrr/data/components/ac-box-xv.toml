@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "AC Box XV"
+display_name = "AC BOX XV"
 id = "176000"
 category = "Amplifiers"
-description = ""
+description = "Hand-wired British-style tube amp with switchable vibrato or tremolo."
 source = "60s Crunch.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.0"

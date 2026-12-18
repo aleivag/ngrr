@@ -3,7 +3,7 @@
 name = "Plex"
 id = "34000"
 category = "Amplifiers"
-description = ""
+description = "Vintage British amp with two blendable channels; classic rock crunch when pushed. In the style of a Marshall Plexi."
 source = "ST Serj's Trip 2.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

@@ -3,7 +3,7 @@
 name = "Lead 800"
 id = "56000"
 category = "Amplifiers"
-description = ""
+description = "Vintage British amp for bright, edgy rock and lead tones. In the style of a Marshall JCM800."
 source = "MS Heavy Recto 800.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.2"

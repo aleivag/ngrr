@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Control Room Pro"
 id = "119000"
-category = "Cabinets & Mics"
-description = ""
+category = "Cabinets"
+description = "Custom recording setup: up to eight channels, each with its own cabinet, microphone and position."
 source = "MS Drunk Bigfoot.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

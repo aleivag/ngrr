@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "Phaser Nine"
+display_name = "Phaser 9"
 id = "75000"
 category = "Modulation"
-description = "Classic phaser modeled on the MXR Phase 90 family, with extra controls."
+description = "Classic phaser. In the style of an MXR Phase 90."
 source = "36371acc-shine_oin_you.ngrr"
 gr_version = "7.1.0"
 seen = 34

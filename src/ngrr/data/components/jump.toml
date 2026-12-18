@@ -3,7 +3,7 @@
 name = "Jump"
 id = "101000"
 category = "Amplifiers"
-description = ""
+description = "Early-1980s British amp, a smoother variant of the Lead 800 with two gain modes."
 source = "MD PRESET 2.ngrr"
 edition_tags = ["Guitar Rig 4"]
 gr_version = "7.0.1"

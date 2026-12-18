@@ -3,7 +3,7 @@
 name = "Rammfire"
 id = "96000"
 category = "Amplifiers"
-description = ""
+description = "Four-channel high-gain head with a tube power amp, from Richard Z. Kruspe's (Rammstein) rig."
 source = "JB Metal Rhythm 4.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.0"

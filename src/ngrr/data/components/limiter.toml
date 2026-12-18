@@ -3,7 +3,7 @@
 name = "Limiter"
 id = "18000"
 category = "Dynamics"
-description = ""
+description = "Fast, high-ratio limiter to stop clipping or to squash the sound."
 source = "Everything Will Turn Into A Broken Pad.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.0"

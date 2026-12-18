@@ -3,7 +3,7 @@
 name = "Choral"
 id = "142000"
 category = "Modulation"
-description = ""
+description = "Chorus with four modes, from lush to clean, after 1970s-80s synth and rack choruses."
 source = "MS Low and Wide.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.2"

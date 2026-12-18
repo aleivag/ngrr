@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "Gater"
+display_name = "Traktor's Gater"
 id = "114000"
 category = "Special FX"
-description = ""
+description = "Rhythmically mutes the sound (gating); can also generate rhythmic noise."
 source = "Transition Sweeper.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

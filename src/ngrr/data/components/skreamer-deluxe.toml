@@ -3,7 +3,7 @@
 name = "Skreamer Deluxe"
 id = "167000"
 category = "Distortion"
-description = ""
+description = "Mid-boosted overdrive with Classic, LED and EQ modes, the kind popularized by Stevie Ray Vaughan."
 source = "Solo From Another Planet.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

@@ -3,7 +3,7 @@
 name = "Tweedman"
 id = "62000"
 category = "Amplifiers"
-description = ""
+description = "Two-channel 1950s American amp originally meant for bass, raw vintage sound. In the style of a Fender Bassman."
 source = "MS Dirty Club.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

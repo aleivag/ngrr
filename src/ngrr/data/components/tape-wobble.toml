@@ -3,7 +3,7 @@
 name = "Tape Wobble"
 id = "171000"
 category = "Modulation"
-description = ""
+description = "Lo-fi tape emulation: wow, flutter, saturation and hiss."
 source = "Awful Cassette.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

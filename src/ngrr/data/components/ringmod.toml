@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "Ringmod"
+display_name = "Traktor's Ringmod"
 id = "108000"
-category = "Modulation"
-description = ""
+category = "Special FX"
+description = "Modulates the sound with an oscillator, from soft AM to harsh, metallic ring modulation."
 source = "Difference.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "6.0.1"

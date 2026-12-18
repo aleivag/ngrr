@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Matched Cabinet Pro"
 id = "156000"
-category = "Cabinets & Mics"
-description = "Cabinet that can be matched to each amp: set Cabinet to the number listed for your amp (see the Cabinet note)."
+category = "Cabinets"
+description = "Cabinet matched to the amps, with a virtual room and a cabinet/room blend. Set Cabinet to the number listed for your amp (see the Cabinet note)."
 source = "36371acc-shine_oin_you.ngrr"
 gr_version = "7.1.0"
 seen = 545

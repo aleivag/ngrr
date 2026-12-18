@@ -72,6 +72,7 @@ class Component:
     gr_version: str = ""        # Guitar Rig version that saved the learned copy
     seen: int = 0               # how many learned presets use it (a popularity hint)
     routing: bool = False       # split/container part: not buildable on its own
+    display_name: str = ""      # name shown in Guitar Rig when it differs (e.g. "Traktor's Beat Masher")
     origin: Path | None = None
 
     @property
@@ -96,10 +97,12 @@ class Component:
                    variants={k: {pk: str(pv) for pk, pv in v.items()}
                              for k, v in d.get("variants", {}).items()},
                    notes=d.get("notes", {}), gr_version=d.get("gr_version", ""),
-                   seen=d.get("seen", 0), routing=d.get("routing", False), origin=path)
+                   seen=d.get("seen", 0), routing=d.get("routing", False),
+                   display_name=d.get("display_name", ""), origin=path)
 
     def to_toml(self) -> str:
-        head = {"name": self.name, "id": self.id, "category": self.category,
+        head = {"name": self.name, **({"display_name": self.display_name} if self.display_name else {}),
+                "id": self.id, "category": self.category,
                 "description": self.description, "source": self.source}
         if self.edition_tags:
             head["edition_tags"] = self.edition_tags
@@ -183,10 +186,13 @@ class Library:
     def get(self, name: str) -> Component:
         if name in self.components:
             return self.components[name]
-        folded = {k.lower(): v for k, v in self.components.items()}
-        if isinstance(name, str) and name.lower() in folded:
-            return folded[name.lower()]
-        hint = difflib.get_close_matches(str(name), list(self.components), n=1, cutoff=0.5)
+        key = re.sub(r"[^a-z0-9+]", "", str(name).lower())
+        for c in self.components.values():          # case/punctuation-insensitive, or Guitar Rig's display name
+            if key in (re.sub(r"[^a-z0-9+]", "", c.name.lower()),
+                       re.sub(r"[^a-z0-9+]", "", c.display_name.lower()) or None):
+                return c
+        names = list(self.components) + [c.display_name for c in self.components.values() if c.display_name]
+        hint = difflib.get_close_matches(str(name), names, n=1, cutoff=0.5)
         raise ValueError(f"component {name!r} is not in the library"
                          + (f" (did you mean {hint[0]!r}?)" if hint else "")
                          + ". Known: " + ", ".join(sorted(self.components)))
@@ -321,7 +327,7 @@ def _merge(below: Component | None, above: Component) -> Component:
         return above
     above.variants = {**below.variants, **above.variants}
     above.notes = {**below.notes, **above.notes}
-    for attr in ("category", "description", "gr_version"):
+    for attr in ("category", "description", "gr_version", "display_name"):
         if not getattr(above, attr):
             setattr(above, attr, getattr(below, attr))
     above.seen = max(above.seen, below.seen)

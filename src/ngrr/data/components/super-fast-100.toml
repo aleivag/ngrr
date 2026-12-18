@@ -3,7 +3,7 @@
 name = "Super Fast 100"
 id = "163000"
 category = "Amplifiers"
-description = ""
+description = "Hand-built American tube amp with high-gain and clean channels for rock and metal."
 source = "Stadium Solo Lead.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

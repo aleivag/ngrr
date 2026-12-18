@@ -3,7 +3,7 @@
 name = "Flair"
 id = "143000"
 category = "Modulation"
-description = ""
+description = "Flanger with standard, through-zero and scan modes."
 source = "Fireplace Chill.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

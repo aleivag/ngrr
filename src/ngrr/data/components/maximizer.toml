@@ -3,7 +3,7 @@
 name = "Maximizer"
 id = "178000"
 category = "Dynamics"
-description = ""
+description = "Transparent loudness limiter for peak control (iZotope IRC)."
 source = "MD PRESET 3.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

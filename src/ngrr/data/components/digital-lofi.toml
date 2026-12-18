@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "Digital LoFi"
+display_name = "Traktor's Digital LoFi"
 id = "112000"
-category = "Special FX"
-description = ""
+category = "Distortion"
+description = "Degrades the signal by lowering sample rate and bit depth."
 source = "SD Shell Delay.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

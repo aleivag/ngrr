@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Doppel-Filter"
 id = "161000"
-category = "Filters & Wahs"
-description = ""
+category = "Filters"
+description = "Dual stereo synth filter with morphing modes, self-oscillation and FM."
 source = "Birds.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

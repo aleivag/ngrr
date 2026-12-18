@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Freak"
 id = "147000"
-category = "Special FX"
-description = ""
+category = "Modulation"
+description = "Ring and amplitude modulation with frequency shifting, for metallic or tremolo textures."
 source = "MD PRESET 1.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

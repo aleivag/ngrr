@@ -3,7 +3,7 @@
 name = "Van 51"
 id = "134000"
 category = "Amplifiers"
-description = ""
+description = "High-gain amp with raw, edgy tones for heavy music. In the style of a Peavey 5150."
 source = "MS Fat and Brutal.ngrr"
 edition_tags = ["Guitar Rig 4"]
 gr_version = "7.0.1"

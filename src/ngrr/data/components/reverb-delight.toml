@@ -3,7 +3,7 @@
 name = "Reverb Delight"
 id = "172000"
 category = "Amplifiers"
-description = ""
+description = "Hand-wired Californian amp with spring reverb and tremolo; clear and versatile."
 source = "Birds.ngrr"
 edition_tags = ["Guitar Rig 4"]
 gr_version = "7.1.0"

@@ -3,7 +3,7 @@
 name = "Fire Seeker"
 id = "162000"
 category = "Amplifiers"
-description = ""
+description = "Hand-wired American boutique amp, companion to the Fire Breather, with a similar range."
 source = "SD Marry Drums.ngrr"
 edition_tags = ["Guitar Rig 4"]
 gr_version = "7.0.1"

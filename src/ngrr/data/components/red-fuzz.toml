@@ -3,7 +3,7 @@
 name = "Red Fuzz"
 id = "166000"
 category = "Distortion"
-description = ""
+description = "Classic fuzz with three flavors, from broken-circuit sputter to modern fuzz."
 source = "Indie Fuzz Lead.ngrr"
 edition_tags = ["Guitar Rig 4"]
 gr_version = "7.1.0"

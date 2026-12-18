@@ -3,7 +3,7 @@
 name = "Supercharger GT"
 id = "160000"
 category = "Dynamics"
-description = ""
+description = "Advanced tube-style compressor with saturation and character modes."
 source = "Analog Line.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.0"

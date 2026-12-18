@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Bite"
 id = "145000"
-category = "Special FX"
-description = ""
+category = "Distortion"
+description = "Bit-depth and sample-rate reduction for lo-fi, old-sampler or video-game textures."
 source = "VHS Board.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

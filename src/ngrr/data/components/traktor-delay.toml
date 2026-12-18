@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "Traktor Delay"
+display_name = "Traktor's Delay"
 id = "107000"
-category = "Delay"
-description = ""
+category = "Delay / Echo"
+description = "Simple delay with freeze, tempo sync and stereo spread."
 source = "Breathe And Move.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.0"

@@ -3,7 +3,7 @@
 name = "Noise Reduction"
 id = "67000"
 category = "Dynamics"
-description = ""
+description = "Reduces hiss and noise, filtering more when the instrument is quiet."
 source = "Bass Rage Metal.ngrr"
 edition_tags = ["Guitar Rig 4"]
 gr_version = "7.0.0"

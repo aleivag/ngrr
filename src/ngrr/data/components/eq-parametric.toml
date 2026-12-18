@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "EQ Parametric"
+display_name = "Equalizer Parametric"
 id = "26000"
-category = "Equalizer"
-description = ""
+category = "EQ"
+description = "Two-band parametric EQ (frequency, gain, Q)."
 source = "Super Crunch.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Custom EQ"
 id = "86000"
-category = "Equalizer"
-description = ""
+category = "EQ"
+description = "Warm three-control EQ with a mid-scoop, after a popular vintage equalizer."
 source = "Space Cowboy.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

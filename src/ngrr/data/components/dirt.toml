@@ -3,7 +3,7 @@
 name = "Dirt"
 id = "146000"
 category = "Distortion"
-description = ""
+description = "Two diode-clipping distortion stages with selectable modes, routing and wave folding."
 source = "AD In The Desert.ngrr"
 edition_tags = ["Guitar Rig 4"]
 gr_version = "7.0.0"

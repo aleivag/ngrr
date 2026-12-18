@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Pro-Filter"
 id = "64000"
-category = "Filters & Wahs"
-description = ""
+category = "Filters"
+description = "Rich synth-style filter, after the filter of NI's Pro-53."
 source = "MD PRESET 1.ngrr"
 edition_tags = ["Guitar Rig 4"]
 gr_version = "7.0.1"

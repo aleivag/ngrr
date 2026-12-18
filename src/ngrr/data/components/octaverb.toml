@@ -3,7 +3,7 @@
 name = "Octaverb"
 id = "95000"
 category = "Reverb"
-description = ""
+description = "Reverb built from the early reflections of eight room shapes."
 source = "Mark My Words.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.0"

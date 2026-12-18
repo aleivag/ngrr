@@ -3,7 +3,7 @@
 name = "Fuzz"
 id = "41000"
 category = "Distortion"
-description = ""
+description = "Harmonically rich 1960s fuzz for lead and vintage rhythm. In the style of a Fuzz Face."
 source = "MD PRESET 2.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "Solid Buscomp"
+display_name = "Solid Bus Comp"
 id = "130000"
 category = "Dynamics"
-description = ""
+description = "Stereo bus compressor with parallel mix. In the style of an SSL bus compressor."
 source = "KK Big Ball Rattlesnake.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.0"

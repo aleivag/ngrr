@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Solid EQ"
 id = "121000"
-category = "Equalizer"
-description = ""
+category = "EQ"
+description = "Console channel EQ with four bands and high/low-pass filters. In the style of an SSL channel EQ."
 source = "Birds.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

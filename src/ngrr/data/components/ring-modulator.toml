@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Ring Modulator"
 id = "85000"
-category = "Modulation"
-description = ""
+category = "Special FX"
+description = "Ring and phase modulation for metallic sidebands or tremolo."
 source = "SD Bad Neighbor.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

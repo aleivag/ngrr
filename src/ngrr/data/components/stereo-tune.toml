@@ -3,7 +3,7 @@
 name = "Stereo Tune"
 id = "132000"
 category = "Modulation"
-description = ""
+description = "Stereo widener that slightly detunes left and right for a broad image."
 source = "MS AC Tremolo Clean.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

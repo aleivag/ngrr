@@ -3,7 +3,7 @@
 name = "Hot Solo+"
 id = "122000"
 category = "Amplifiers"
-description = "Hot-rodded lead amp modeled on the Soldano SLO-100. Channel 0 = Normal, 1 = Overdrive."
+description = "Two-channel lead amp: low-gain Normal and high-gain Overdrive (Channel 0/1) for modern rock. In the style of a Soldano SLO-100."
 source = "5492f6e5-europa.ngrr"
 gr_version = "7.0.1"
 seen = 55

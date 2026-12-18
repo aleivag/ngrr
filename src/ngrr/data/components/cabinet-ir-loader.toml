@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Cabinet IR Loader"
 id = "168000"
-category = "Cabinets & Mics"
-description = ""
+category = "Cabinets"
+description = "Loads your own impulse responses (cabinets or rooms), up to four, with mixing and EQ."
 source = "Doom N Roll.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.0"

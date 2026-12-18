@@ -3,7 +3,7 @@
 name = "Big Fuzz"
 id = "43000"
 category = "Distortion"
-description = "Thick, sustaining fuzz modeled on the Electro-Harmonix Big Muff. Gilmour-style lead fuzz."
+description = "Thick, sustaining 1970s fuzz. In the style of an Electro-Harmonix Big Muff (Gilmour's lead fuzz)."
 source = "36371acc-shine_oin_you.ngrr"
 gr_version = "7.0.2"
 seen = 27

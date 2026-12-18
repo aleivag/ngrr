@@ -3,7 +3,7 @@
 name = "Seattle Fuzz"
 id = "174000"
 category = "Distortion"
-description = ""
+description = "Intense fuzz with an optional diode clipping stage."
 source = "SD Bad Neighbor.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

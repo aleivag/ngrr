@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Twin Delay"
 id = "98000"
-category = "Delay"
-description = "Stereo delay with independent left/right time, level and feedback."
+category = "Delay / Echo"
+description = "Two parallel delays, one per stereo side, for ping-pong style echoes."
 source = "5492f6e5-europa.ngrr"
 gr_version = "7.1.0"
 seen = 166

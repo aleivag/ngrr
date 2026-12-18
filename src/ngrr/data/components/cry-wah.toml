@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Cry Wah"
 id = "71000"
-category = "Filters & Wahs"
-description = ""
+category = "Filters"
+description = "Classic wah pedal. In the style of a Dunlop Cry Baby."
 source = "Indie Fuzz Lead.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

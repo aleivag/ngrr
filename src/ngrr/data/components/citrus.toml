@@ -3,7 +3,7 @@
 name = "Citrus"
 id = "80000"
 category = "Amplifiers"
-description = ""
+description = "120-watt British amp from clean to gritty distortion. In the style of an Orange head."
 source = "MS Low and Wide.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.2"

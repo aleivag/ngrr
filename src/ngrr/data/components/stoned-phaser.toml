@@ -3,7 +3,7 @@
 name = "Stoned Phaser"
 id = "20000"
 category = "Modulation"
-description = ""
+description = "Swirling, psychedelic 1970s phaser. In the style of an Electro-Harmonix Small Stone."
 source = "AA Complete Rig Cool-Plexi.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.0"

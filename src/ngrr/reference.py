@@ -15,7 +15,7 @@ def format_guide() -> str:
 
 def component_markdown(c: Component, level: int = 2) -> str:
     h = "#" * level
-    out = [f"{h} {c.name}", ""]
+    out = [f"{h} {c.name}" + (f" (shown in Guitar Rig as \"{c.display_name}\")" if c.display_name else ""), ""]
     if c.category:
         out.append(f"*{c.category}*" + (f": {c.description}" if c.description else ""))
         out.append("")

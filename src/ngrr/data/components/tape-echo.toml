@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Tape Echo"
 id = "78000"
-category = "Delay"
-description = "Tape echo with two playback heads, wow/flutter, and a built-in spring reverb."
+category = "Delay / Echo"
+description = "Tape delay with two playback heads, wow and flutter, and a built-in spring reverb."
 source = "07cb0f60-empty.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

@@ -3,7 +3,7 @@
 name = "Studio Reverb"
 id = "33000"
 category = "Reverb"
-description = "Studio-quality algorithmic reverb (rooms, halls, plates)."
+description = "Straightforward studio reverb for natural rooms, halls and plates."
 source = "36371acc-shine_oin_you.ngrr"
 gr_version = "7.0.1"
 seen = 183

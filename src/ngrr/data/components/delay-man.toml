@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Delay Man"
 id = "82000"
-category = "Delay"
-description = "Analog bucket-brigade delay with chorus/vibrato, modeled on the Electro-Harmonix Deluxe Memory Man."
+category = "Delay / Echo"
+description = "Warm analog-style delay with built-in chorus and vibrato. In the style of an Electro-Harmonix Deluxe Memory Man."
 source = "36371acc-shine_oin_you.ngrr"
 gr_version = "7.0.2"
 seen = 150

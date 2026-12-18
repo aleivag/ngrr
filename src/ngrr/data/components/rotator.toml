@@ -3,7 +3,7 @@
 name = "Rotator"
 id = "31000"
 category = "Modulation"
-description = "Rotating speaker (Leslie) simulation. Speed switch selects slow/fast."
+description = "Rotating speaker (Leslie) for organ-style tremolo and Doppler swirl. Speed switch: slow/fast."
 source = "4d7f6349-Shine_On_Lead.ngrr"
 gr_version = "7.1.0"
 seen = 38

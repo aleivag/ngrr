@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Real Wah"
 id = "72000"
-category = "Filters & Wahs"
-description = ""
+category = "Filters"
+description = "Wah pedal after a custom late-1990s design."
 source = "JC Birds for Miles.ngrr"
 edition_tags = ["Guitar Rig 4"]
 gr_version = "6.1.1"

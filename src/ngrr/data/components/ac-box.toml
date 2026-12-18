@@ -3,7 +3,7 @@
 name = "AC Box"
 id = "38000"
 category = "Amplifiers"
-description = ""
+description = "British-style amp with a Normal channel and a Brilliant top-boost channel, plus tremolo. In the style of a Vox AC30."
 source = "MS AC Tremolo Clean.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

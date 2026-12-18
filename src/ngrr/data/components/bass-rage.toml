@@ -3,7 +3,7 @@
 name = "Bass Rage"
 id = "177000"
 category = "Amplifiers"
-description = ""
+description = "Powerful 300-watt tube bass amp; can be used as a preamp or a power amp."
 source = "BG Evidence.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.0"

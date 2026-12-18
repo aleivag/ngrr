@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Filterbank"
 id = "129000"
-category = "Filters & Wahs"
-description = ""
+category = "Filters"
+description = "Eight pairs of resonant band-pass filters for sculpting the spectrum."
 source = "SW Zap.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "6.1.1"

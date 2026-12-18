@@ -3,7 +3,7 @@
 name = "RC 48"
 id = "155000"
 category = "Reverb"
-description = ""
+description = "Vintage digital hall and room reverb with echo shaping. In the style of a Lexicon 480L."
 source = "ST Serj's Trip 1.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

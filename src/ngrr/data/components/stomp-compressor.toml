@@ -3,7 +3,7 @@
 name = "Stomp Compressor"
 id = "48000"
 category = "Dynamics"
-description = ""
+description = "Clean compressor pedal that evens out dynamics without changing the tone."
 source = "MS Dirty Club.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

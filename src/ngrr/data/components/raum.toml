@@ -3,7 +3,7 @@
 name = "Raum"
 id = "148000"
 category = "Reverb"
-description = ""
+description = "Modern reverb with three algorithms, predelay feedback, freeze and modulation."
 source = "Birds.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

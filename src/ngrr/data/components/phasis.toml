@@ -3,7 +3,7 @@
 name = "Phasis"
 id = "144000"
 category = "Modulation"
-description = ""
+description = "Phaser with scalable all-pass filters for dramatic peaks and notches."
 source = "AB Something About U.ngrr"
 edition_tags = ["Guitar Rig 4"]
 gr_version = "7.0.0"

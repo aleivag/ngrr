@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Resochord"
 id = "128000"
-category = "Special FX"
-description = ""
+category = "Pitch"
+description = "Six tuned comb filters for resonances, chords and chorusing."
 source = "Auto Bassline.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.0"

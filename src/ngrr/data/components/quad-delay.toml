@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Quad Delay"
 id = "23000"
-category = "Delay"
-description = ""
+category = "Delay / Echo"
+description = "Four stereo delay stages with modulation for lively, complex echoes."
 source = "SD Gizmodgerette.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

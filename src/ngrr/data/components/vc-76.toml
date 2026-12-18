@@ -3,7 +3,7 @@
 name = "VC 76"
 id = "123000"
 category = "Dynamics"
-description = ""
+description = "Fast 1960s FET compressor with ratio buttons, including 'all buttons in'. In the style of a UREI 1176."
 source = "Birds.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

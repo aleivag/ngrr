@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Replika GR"
 id = "158000"
-category = "Delay"
-description = "Native Instruments' Replika delay: modern, analog (BBD), tape, diffusion and vintage-digital styles."
+category = "Delay / Echo"
+description = "Versatile delay with five styles: Modern, Analog (bucket brigade), Vintage Digital, Tape and Diffusion."
 source = "4009814d-empty.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 LE"]
 gr_version = "7.1.0"

@@ -3,7 +3,7 @@
 name = "Noise Machine"
 id = "175000"
 category = "Special FX"
-description = ""
+description = "Adds looped lo-fi noise and hum (tape, VHS, vinyl, mains hum)."
 source = "Awful Cassette.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

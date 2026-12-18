@@ -3,7 +3,7 @@
 name = "TransAmp"
 id = "45000"
 category = "Distortion"
-description = ""
+description = "Overdrive with selectable amp voicings and optional cabinet/mic emulation. In the style of a Tech 21 SansAmp."
 source = "AD When Metalcore Used To Be Cool.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.0"

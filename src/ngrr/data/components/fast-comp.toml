@@ -3,7 +3,7 @@
 name = "Fast Comp"
 id = "131000"
 category = "Dynamics"
-description = ""
+description = "Fast-reacting compressor for percussive, transient-heavy playing."
 source = "MS Heavy Recto 800.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.2"

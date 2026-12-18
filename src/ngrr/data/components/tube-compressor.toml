@@ -3,7 +3,7 @@
 name = "Tube Compressor"
 id = "24000"
 category = "Dynamics"
-description = "Tube-style compressor for sustain and evening out dynamics."
+description = "Warm compressor with tube saturation, for sustain and smoother dynamics."
 source = "36371acc-shine_oin_you.ngrr"
 gr_version = "7.0.1"
 seen = 185

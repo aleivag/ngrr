@@ -3,7 +3,7 @@
 name = "Bass Pro"
 id = "54000"
 category = "Amplifiers"
-description = ""
+description = "Gritty bass amp with a graphic EQ and Ultra Lo / Ultra Hi boosts. In the style of an Ampeg SVT."
 source = "BG Epic Clean.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.0"

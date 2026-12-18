@@ -3,7 +3,7 @@
 name = "Vintage Verb"
 id = "127000"
 category = "Reverb"
-description = ""
+description = "Eight classic plate and spring reverb presets."
 source = "MS AC Tremolo Clean.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

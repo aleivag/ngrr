@@ -3,7 +3,7 @@
 name = "RC 24"
 id = "154000"
 category = "Reverb"
-description = ""
+description = "Warm vintage digital reverb with modulation. In the style of a Lexicon 224."
 source = "MD PRESET 2.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

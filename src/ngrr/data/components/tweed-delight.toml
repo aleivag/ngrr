@@ -3,7 +3,7 @@
 name = "Tweed Delight"
 id = "79000"
 category = "Amplifiers"
-description = ""
+description = "Simple three-knob American amp, thick cleans to blues overdrive. In the style of a Fender Tweed Deluxe."
 source = "SD Body Witch.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

@@ -3,7 +3,7 @@
 name = "Reflektor"
 id = "118000"
 category = "Reverb"
-description = ""
+description = "Convolution reverb with hundreds of real spaces and reverse options."
 source = "Fireplace Chill.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

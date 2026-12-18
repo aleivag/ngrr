@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "Ivp Stomp"
+display_name = "IVP Stomp"
 id = "170000"
 category = "Distortion"
-description = ""
+description = "Saturated preamp-style distortion with bass and treble, after a classic rack preamp."
 source = "MS Drunk Bigfoot.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

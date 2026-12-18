@@ -2,8 +2,8 @@
 # the xml block is copied verbatim into built presets.
 name = "Driver"
 id = "149000"
-category = "Distortion"
-description = ""
+category = "Filters"
+description = "Distortion plus a state-variable filter with envelope and audio-rate modulation, for unusual tones."
 source = "MD PRESET 2.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.1"

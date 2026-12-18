@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "Formant Filter"
+display_name = "Traktor's Formant Filter"
 id = "116000"
-category = "Filters & Wahs"
-description = ""
+category = "Filters"
+description = "Adds vowel-like formant characters to the sound."
 source = "AB Something About U.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.0.0"

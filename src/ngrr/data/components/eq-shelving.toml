@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "EQ Shelving"
+display_name = "Equalizer Shelving"
 id = "25000"
-category = "Equalizer"
-description = ""
+category = "EQ"
+description = "Two-band shelving EQ for low and high boost or cut."
 source = "Super Crunch.ngrr"
 edition_tags = ["Guitar Rig 4", "Guitar Rig 4 Pro"]
 gr_version = "7.1.0"

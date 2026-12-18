@@ -1,9 +1,10 @@
 # Guitar Rig component for ngrr. Edit category/description/notes freely;
 # the xml block is copied verbatim into built presets.
 name = "EQ Graphic"
+display_name = "Equalizer Graphic"
 id = "32000"
-category = "Equalizer"
-description = ""
+category = "EQ"
+description = "Eight-band graphic EQ with adjustable range and frequencies."
 source = "AD Der Unglaubliche HallK.ngrr"
 edition_tags = ["Guitar Rig 4"]
 gr_version = "7.0.0"
