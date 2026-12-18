@@ -1,0 +1,14 @@
+{
+  "name": "ngrr",
+  "owner": { "name": "aleivag" },
+  "metadata": {
+    "description": "Guitar Rig 7 preset tools for AI assistants"
+  },
+  "plugins": [
+    {
+      "name": "guitar-rig",
+      "source": "./plugin",
+      "description": "Design Native Instruments Guitar Rig 7 presets for any song with ngrr, and contribute them to the guitar-rig-presets collection."
+    }
+  ]
+}

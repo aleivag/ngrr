@@ -1,0 +1,52 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "Matched Cabinet Pro"
+id = "156000"
+category = "Cabinets & Mics"
+description = "Cabinet that can be matched to each amp. Use \"template\" with the amp name to load the matching cab."
+source = "36371acc-shine_oin_you.ngrr"
+xml = '''
+      <component id="156000" name="Matched Cabinet Pro" uuid="0u3oPY90TUqw9E6Y1LHy/Q==">
+        <component-gui>
+          <view component-template-bank="Factory" component-template-name="High White" stored-view-mode="1" view-mode="1" visible="true"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="6" static-automation="0">
+            <parameter id="Pwr" name="On/Off" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="MV" name="Volume" value="0.615000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="c" name="X-Fade" value="0.470000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Cab" name="Cabinet" value="5">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="V" name="Cab A/B" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="st" name="Stereo" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+          </parameters>
+        </component-audio>
+      </component>
+'''
+
+[variants]
+
+[variants."High White"]
+Volume = "0.615000"
+X-Fade = "0.470000"
+Cabinet = "5"
+"Cab A/B" = "0"
+Stereo = "0"
+
+[variants."Hot Solo+"]
+Volume = "0.220000"
+X-Fade = "0.115000"
+Cabinet = "7"
+"Cab A/B" = "0"
+Stereo = "1"

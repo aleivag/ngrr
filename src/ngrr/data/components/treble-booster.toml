@@ -1,0 +1,27 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "Treble Booster"
+id = "40000"
+category = "Distortion"
+description = "Germanium treble booster modeled on the Dallas Rangemaster. Pushes the amp and brightens the tone."
+source = "36371acc-shine_oin_you.ngrr"
+xml = '''
+      <component id="40000" name="Treble Booster" uuid="LfdDbomXRFmlBc7M587kZw==">
+        <component-gui>
+          <view component-template-bank="Factory" component-template-name="INIT" stored-view-mode="1" view-mode="1" visible="true"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="3" static-automation="0">
+            <parameter id="Pwr" name="On/Off" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Bs" name="Boost" value="0.140070">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Br" name="Bright" value="0.823180">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+          </parameters>
+        </component-audio>
+      </component>
+'''

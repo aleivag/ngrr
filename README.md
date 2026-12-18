@@ -1,86 +1,170 @@
-# ngrr.py: build Guitar Rig 7 presets from a text definition
+# ngrr
 
-Write (or have an AI write) a short JSON description of a rig, and `ngrr.py`
-turns it into a `.ngrr` preset you can load in Guitar Rig 7.
+Build **Native Instruments Guitar Rig 7** presets (`.ngrr`) from plain text, and turn
+presets back into text.
 
-Needs Python 3.8 or newer. No extra packages.
+Write (or have an AI write) a short TOML *sheet* describing a song's tones, and
+`ngrr` produces presets you can load in Guitar Rig:
 
-## Files
+```toml
+title  = "Shine On You Crazy Diamond"
+artist = "Pink Floyd"
+description = "Gilmour's tone across Parts I–V. Use the bridge pickup."
 
-| File | What it is |
-|---|---|
-| `ngrr.py` | The script |
-| `ngrr_library.json` | Components the script knows, learned from your presets. Keep it next to the script. |
-| `COMPONENTS.md` | Reference list of every known component and parameter. Give this to the AI. |
-| `examples/` | Example definitions |
+[[preset]]
+name = "Shine On - Lead"
+
+[[preset.component]]
+type   = "Big Fuzz"
+params = { Sustain = "2:00", Tone = "42%", Volume = "35%" }   # clock positions work too
+
+[[preset.component]]
+type   = "High White"
+params = { Normal = "40%", Bass = "45%", Mid = "65%", Treble = "50%" }
+
+[[preset.component]]
+type     = "Matched Cabinet Pro"
+template = "High White"
+
+[[preset]]
+name = "Shine On - Verse"
+# ...
+```
+
+```console
+$ ngrr build examples/pink-floyd-shine-on-you-crazy-diamond.toml
+wrote examples/Shine On - Intro.ngrr (47107 bytes, 8 components)
+wrote examples/Shine On - Verse.ngrr (51460 bytes, 9 components)
+wrote examples/Shine On - Lead.ngrr (51457 bytes, 9 components)
+```
+
+A collection of presets built with ngrr, with a searchable site, lives at
+**[aleivag/guitar-rig-presets](https://github.com/aleivag/guitar-rig-presets)**.
+
+## Install
+
+The core is pure Python (3.11+, standard library only). The terminal viewer needs
+[Textual](https://textual.textualize.io/), an optional extra.
+
+```bash
+pipx install "ngrr[tui] @ git+https://github.com/aleivag/ngrr"   # or: pip install ...
+uvx --from git+https://github.com/aleivag/ngrr ngrr --help        # run without installing
+```
+
+Or download a **self-contained binary** (no Python needed, viewer included) for macOS,
+Linux or Windows from the [releases page](https://github.com/aleivag/ngrr/releases).
+On macOS, clear the quarantine flag the first time: `xattr -d com.apple.quarantine ngrr-macos-arm64`.
 
 ## Commands
 
+| Command | What it does |
+|---|---|
+| `ngrr new -o song.toml` | Start a sheet from a template that builds as-is |
+| `ngrr build song.toml [-o DIR]` | Write one `.ngrr` per `[[preset]]` (next to the sheet by default) |
+| `ngrr check FILE...` | Validate sheets (by building them in memory) or `.ngrr` files |
+| `ngrr view FILE` | Interactive terminal view of a sheet or preset; reloads when the file changes |
+| `ngrr info FILE` | Print the full rack of a sheet or preset |
+| `ngrr export A.ngrr B.ngrr -o song.toml` | Turn presets into an editable sheet (`--json`, `--all-params`) |
+| `ngrr components [NAME]` | What can be built: components, parameters, known setups |
+| `ngrr docs [format\|components]` | The sheet format guide and component reference |
+| `ngrr prompt "song, artist, part"` | A ready-to-paste prompt that teaches any AI chat to write sheets |
+| `ngrr learn PRESET.ngrr` | Teach ngrr new components from presets saved in Guitar Rig |
+
+## Sheets
+
+See **[the sheet format](src/ngrr/data/sheet-format.md)** (also `ngrr docs format`).
+In short:
+
+- Top-level keys describe the song (`title`, `artist`, `album`, `year`, `guitarist`,
+  `tags`, a Markdown `description` ...). A collection site can index on them.
+- Each `[[preset]]` is one `.ngrr`. Its `[[preset.component]]` entries are the rack, top to bottom.
+- Knobs take `0.45`, `"45%"` or a clock position (`"2:00"`, `"noon"`). Switches take whole numbers.
+- `template` loads a known factory setup (e.g. the Matched Cabinet Pro cab for an amp).
+- `[defaults.fixed.Rack]` sets master volume, limiter etc. for every preset in the sheet.
+- JSON works too, including the single-preset JSON of the original `ngrr.py`.
+
+The view shows each unit with its knobs as bars, percentages and clock positions:
+
+```text
+╭─ Big Fuzz ─────────────────────────────────────────── Distortion  ● ON ╮
+│ Volume             ━━━━━━━━──────────────    35% 10:30                  │
+│ Sustain            ━━━━━━━━━━━━━━━───────    68%  1:48                  │
+│ Tone               ━━━━━━━━━─────────────    42% 11:12                  │
+╰─────────────────────────────────────────────────────────────────────────╯
+```
+
+## Using it with AI assistants
+
+- **Claude Code**: install the plugin from this repo; it adds a `guitar-rig-preset` skill:
+  ```
+  /plugin marketplace add aleivag/ngrr
+  /plugin install guitar-rig@ngrr
+  ```
+  Then ask: *"Make a Guitar Rig preset for Since I've Been Loving You and open a PR to guitar-rig-presets."*
+- **Any other agent** (Codex, Cursor, Gemini CLI ...): point it at
+  [`plugin/skills/guitar-rig-preset/SKILL.md`](plugin/skills/guitar-rig-preset/SKILL.md);
+  it's plain Markdown instructions.
+- **Chat-only AIs**: run `ngrr prompt "Since I've Been Loving You, Led Zeppelin"` and paste
+  the output; it includes the format and the full component reference.
+
+## The component library
+
+ngrr can only build components it has seen in a real preset: each has its own numeric id,
+parameter ids and XML layout. The bundled library is in
+[`src/ngrr/data/components/`](src/ngrr/data/components), one TOML file per component
+(category, description, parameter notes, known setups, and the XML block).
+The full reference is in [docs/components.md](docs/components.md).
+
+To add components, put them in a rack in Guitar Rig (any settings), save the preset, and:
+
 ```bash
-# Create a preset from a definition
-python3 ngrr.py build "examples/shine on you crazy diamond.json"
-python3 ngrr.py build mysong.json -o "My Song.ngrr"
-
-# See what's inside an existing preset (prints a definition you can edit and rebuild)
-python3 ngrr.py info "some preset.ngrr"
-
-# See which components the script can build
-python3 ngrr.py components
-python3 ngrr.py components --markdown > COMPONENTS.md   # refresh the AI reference
-
-# Teach it new components from presets saved in Guitar Rig
-python3 ngrr.py learn "preset with new stuff.ngrr" "another.ngrr"
-
-# Check that a file's structure is valid
-python3 ngrr.py check "My Song.ngrr"
+ngrr learn "my preset.ngrr"                       # into your user library (~/.config/ngrr/library)
+ngrr learn "my preset.ngrr" --into src/ngrr/data  # into the bundled library (for a pull request)
 ```
 
-On Windows, use `py` instead of `python3`.
+Libraries are layered: bundled, then the user library, then `$NGRR_LIBRARY`, then `--library DIR`.
 
-## Definition format
+## Python API
 
-```json
-{
-  "name": "Comfortably Numb solo",
-  "fixed": { "Rack": { "Limiter On/Off": 1 } },
-  "components": [
-    { "type": "Tube Compressor", "enabled": true, "params": { "Ratio": 0.5 } },
-    { "type": "Big Fuzz",        "enabled": true, "params": { "Sustain": "60%", "Tone": "50%" } },
-    { "type": "High White",      "enabled": true, "params": { "Bass": 0.45, "Mid": 0.6 } },
-    { "type": "Matched Cabinet Pro", "enabled": true },
-    { "type": "Delay Man",       "enabled": true, "params": { "Mix": "25%", "Feedback": "30%" } }
-  ]
-}
+```python
+import ngrr
+
+lib = ngrr.Library.load()
+sheet = ngrr.load_sheet("song.toml")
+for preset, data in ngrr.build_sheet(sheet, lib):
+    open(ngrr.safe_filename(preset.name), "wb").write(data)
+
+p = ngrr.Preset.load("some.ngrr")
+print(ngrr.dumps_toml(ngrr.presets_to_sheet([p], lib)))
 ```
 
-- **Order** of `components` is the order of the rack, top to bottom.
-- **Values** are knob positions: `0` to `1`, or a string like `"45%"`.
-  Switches and selectors (shown as whole numbers in `COMPONENTS.md`) take `0`, `1`, `2` ...
-- **Parameters you leave out** keep the value from the preset the component was
-  learned from. These are not necessarily Guitar Rig's factory defaults.
-- **`fixed`** adjusts Guitar Rig's built-in modules by name, for example `"Rack"`
-  for Master Volume, Limiter, Input Gain and Noise Gate.
-- Parameter names are matched case-insensitively. A typo gives an error listing the valid names.
+## How it works and limits
 
-## Using it with an AI
+A `.ngrr` file is a Native Instruments container (nested `hsin` items and `DSIN` frames,
+each storing its byte size) wrapping two XML documents and a UTF-16 copy of the preset
+name. ngrr edits the XML text and recomputes every size field that encloses an edit.
 
-Paste `COMPONENTS.md` and this prompt into the chat:
+- **Builds are reproducible.** Internal ids are derived from the sheet, and the timestamp
+  honours `SOURCE_DATE_EPOCH`, so rebuilding an unchanged sheet gives the same file.
+  Use `--random-ids` for random ids.
+- **No real-world units.** The file stores knob positions, not milliseconds or decibels.
+- **Containers and split racks** in a preset are read but can't be edited through a sheet.
+- Parameters you leave out keep the value of the preset the component was learned from,
+  not necessarily Guitar Rig's factory default.
+- Not affiliated with Native Instruments. The format was worked out from saved presets.
+  Keep backups, and report anything that won't load.
 
-> Using only the components and parameter names in the attached COMPONENTS.md,
-> write an ngrr.py definition (JSON) for the guitar tone of **[song, artist, part]**.
-> Values are knob positions 0–1 or "NN%"; whole-number parameters are switches/selectors.
-> Order the components as a real signal chain. Briefly explain each choice, then give the JSON.
+## Development
 
-Save the JSON as a file, then run `build`.
+```bash
+python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"
+.venv/bin/pytest
+.venv/bin/ngrr docs components > docs/components.md   # after changing the library
+python packaging/build_binary.py                      # self-contained binary in dist/
+```
 
-## Limits
+Releases: push a `vX.Y.Z` tag; GitHub Actions builds the binaries and a wheel.
 
-- **Only learned components can be built.** To add more, put them in a rack in
-  Guitar Rig (any settings), save the preset, and run `learn` on it.
-- **No real-world units.** The file stores knob positions, not milliseconds or
-  decibels. "430 ms" can't be set directly until the knob mapping is known.
-  Fine-tune those settings by ear in Guitar Rig.
-- **Containers and split racks** inside a preset are read but can't be edited
-  through a definition.
-- Not affiliated with Native Instruments. The format was worked out from your own
-  presets. Keep backups, and report anything that won't load.
+## License
+
+MIT

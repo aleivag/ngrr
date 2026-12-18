@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ngrr"
+dynamic = ["version"]
+description = "Build Native Instruments Guitar Rig 7 presets (.ngrr) from TOML sheets"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Alvaro Leiva Geisse" }]
+keywords = ["guitar rig", "native instruments", "presets", "ngrr", "guitar", "toml"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Environment :: Console",
+  "Topic :: Multimedia :: Sound/Audio",
+]
+dependencies = []          # the core is standard library only
+
+[project.optional-dependencies]
+tui = ["textual>=0.80"]
+dev = ["pytest>=8", "textual>=0.80", "pyinstaller>=6"]
+
+[project.scripts]
+ngrr = "ngrr.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/aleivag/ngrr"
+Presets = "https://github.com/aleivag/guitar-rig-presets"
+
+[tool.hatch.version]
+path = "src/ngrr/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ngrr"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

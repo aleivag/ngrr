@@ -1,0 +1,53 @@
+# Guitar Rig component for ngrr. Edit category/description/notes freely;
+# the xml block is copied verbatim into built presets.
+name = "Studio Reverb"
+id = "33000"
+category = "Reverb"
+description = "Studio-quality algorithmic reverb (rooms, halls, plates)."
+source = "36371acc-shine_oin_you.ngrr"
+xml = '''
+      <component id="33000" name="Studio Reverb" uuid="xXzRBmG+QfCsGXTZCSgBvg==">
+        <component-gui>
+          <view component-template-bank="Factory" component-template-name="Jazzy" stored-view-mode="1" view-mode="1" visible="true"/>
+        </component-gui>
+        <component-audio version="2">
+          <parameters enable-automation="1" num-parameters="8" static-automation="0">
+            <parameter id="Pwr" name="On/Off" value="1">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Wet" name="Mix" value="0.296875">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Tm" name="Predelay" value="0.543750">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Sz" name="Size" value="0.781250">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="H" name="Bright" value="0.500000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="L" name="Treble" value="0.380000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="Chr" name="Stereo" value="0.810000">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+            <parameter id="iM" name="Mute" value="0">
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
+            </parameter>
+          </parameters>
+        </component-audio>
+      </component>
+'''
+
+[variants]
+
+[variants.Jazzy]
+Mix = "0.296875"
+Predelay = "0.543750"
+Size = "0.781250"
+Bright = "0.500000"
+Treble = "0.380000"
+Stereo = "0.810000"
+Mute = "0"
