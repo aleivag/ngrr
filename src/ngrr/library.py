@@ -29,10 +29,12 @@ import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import tomlw
+from . import combinator, tomlw
 from .preset import Preset
+from .sheet import is_container
 from .values import to_python
-from .xmlutil import VIEW, comp_header, nested_blocks, params_of, template_name, xml_unescape
+from .xmlutil import (VIEW, comp_header, nested_blocks, params_of, reset_remotes, template_name,
+                      xml_unescape)
 
 # importlib.resources works from a normal install, a zipapp, PyInstaller and Nuitka builds.
 # It returns a pathlib.Path or a zipfile.Path; only their common API is used below.
@@ -46,10 +48,11 @@ def user_dir() -> Path:
     return Path(base) / "ngrr" / "library"
 
 
-# Parts of split racks and containers: they only make sense around other components,
-# which sheets can't express yet, so they are learned but not buildable.
+# Parts of split racks: they only make sense around other components, which sheets
+# can't express yet, so they are learned but not buildable. (Containers are buildable:
+# their nested components are written in the sheet.)
 ROUTING = {"Split", "Split B", "Split Mix", "CrossOver", "CrossOver B", "CrossOver Mix",
-           "SplitMS", "SplitMS B", "SplitMS Mix", "Container"}
+           "SplitMS", "SplitMS B", "SplitMS Mix"}
 
 
 def slug(name: str) -> str:
@@ -71,7 +74,7 @@ class Component:
     notes: dict[str, str] = field(default_factory=dict)       # parameter name -> hint
     gr_version: str = ""        # Guitar Rig version that saved the learned copy
     seen: int = 0               # how many learned presets use it (a popularity hint)
-    routing: bool = False       # split/container part: not buildable on its own
+    routing: bool = False       # split rack part: not buildable on its own
     display_name: str = ""      # name shown in Guitar Rig when it differs (e.g. "Traktor's Beat Masher")
     origin: Path | None = None
 
@@ -273,12 +276,15 @@ class Library:
                 if into is not None:
                     self._save(known, into)
                 continue
+            xml = best.xml
+            if is_container(name):
+                xml = combinator.skeleton(xml)      # keep the shell, not the factory content
             comp = Component(
-                name=name, id=best.cid, xml=best.xml, source=best.file,
-                category=known.category if known else ("Routing" if name in ROUTING else ""),
+                name=name, id=best.cid, xml=xml, source=best.file,
+                category=known.category if known else ("Routing" if name in ROUTING or is_container(name) else ""),
                 description=known.description if known else "",
                 notes=known.notes if known else {},
-                edition_tags=ed or None, nested=bool(nested_blocks(best.xml)),
+                edition_tags=ed or None, nested=bool(nested_blocks(xml)),
                 variants={**(known.variants if known else {}), **setups_},
                 gr_version=_fmt(best.version), seen=len(cs), routing=name in ROUTING)
             self.components[name] = comp
@@ -367,7 +373,7 @@ def _walk(blk: str, top: bool):
     cid, raw_name, _ = comp_header(blk)
     m = VIEW.search(blk)
     tpl = m.group(4) if m else None
-    yield _Candidate(name=xml_unescape(raw_name), cid=cid, xml=_reindent(blk), top=top,
+    yield _Candidate(name=xml_unescape(raw_name), cid=cid, xml=reset_remotes(_reindent(blk)), top=top,
                      template=None if tpl in (None, "", "INIT") else xml_unescape(tpl),
                      bank=m.group(2) if m else "", params=params_of(blk))
     for a, b in nested_blocks(blk):

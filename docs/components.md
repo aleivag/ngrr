@@ -404,28 +404,9 @@ Components in **Special FX**: Beat Slicer, Beatmasher, Gater, Grain Delay, Noise
 
 ## Container
 
-*Routing*: Part of a split rack or container. Recorded for completeness; can't be built from a sheet yet.
+*Routing*: Groups components so they can be switched and tweaked as one unit, with up to 16 macro knobs or buttons.
 
-Contains nested components; only its top-level parameters can be set.
-
-| Parameter | Kind | Baseline |
-|---|---|---|
-| Control 1 | knob | 1.000 |
-| Control 2 | knob | 0.000 |
-| Control 3 | knob | 0.000 |
-| Control 4 | knob | 0.255 |
-| Control 5 | knob | 0.000 |
-| Control 6 | knob | 0.000 |
-| Control 7 | knob | 0.500 |
-| Control 8 | knob | 0.500 |
-| Control 9 | knob | 0.500 |
-| Control 10 | knob | 0.500 |
-| Control 11 | knob | 0.500 |
-| Control 12 | knob | 0.500 |
-| Control 13 | knob | 0.500 |
-| Control 14 | knob | 0.500 |
-| Control 15 | knob | 0.500 |
-| Control 16 | knob | 0.500 |
+Holds other components: write them as `[[preset.component.component]]` tables. Its parameters are On/Off (`enabled`) and the 16 macro values, which are set with `[[preset.component.macro]]` (see the sheet format), so none are listed here.
 
 ## Control Room
 

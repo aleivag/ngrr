@@ -13,6 +13,7 @@ from .values import parse_value
 TAG = re.compile(r"<component[ >]|</component>")
 PARAM = re.compile(r'<parameter id="([^"]*)" name="([^"]*)" value="([^"]*)"')
 VIEW = re.compile(r'(<view component-template-bank=")([^"]*)(" component-template-name=")([^"]*)(")')
+REMOTE = re.compile(r'<base-parameters remote-max="([^"]*)" remote-min="([^"]*)"/>')
 HEADER = re.compile(r'<component id="(\d+)" name="([^"]*)" uuid="([^"]*)"')
 
 
@@ -95,6 +96,33 @@ def set_params(block: str, values: dict, label: str) -> str:
         new = parse_value(raw, m.group(3), f"{label} / {m.group(2)}")
         block = block[:m.start(3)] + new + block[m.end(3):]
     return block
+
+
+def set_remote(block: str, param_id: str, lo: float, hi: float) -> str:
+    """Set a top-level parameter's remote range (``<base-parameters remote-min/max>``).
+
+    Guitar Rig stores a container macro's range on the parameter it moves, too.
+    """
+    nested = nested_blocks(block)
+    for m in PARAM.finditer(block):
+        if m.group(1) == param_id and not any(s <= m.start() < e for s, e in nested):
+            r = REMOTE.search(block, m.end())
+            if r and block.find("</parameter>", m.end()) > r.start():
+                new = f'<base-parameters remote-max="{hi:.6f}" remote-min="{lo:.6f}"/>'
+                return block[:r.start()] + new + block[r.end():]
+    return block
+
+
+def reset_remotes(block: str) -> str:
+    """Give every parameter the full remote range (0..1).
+
+    A preset with a macro or modifier wired to a parameter narrows that range; a
+    component learned from such a preset shouldn't carry it into new presets.
+    """
+    full = [m for m in REMOTE.finditer(block) if float(m.group(1)) == 1 and float(m.group(2)) == 0]
+    hi, lo = (full[0].group(1), full[0].group(2)) if full else ("1.000000", "0.000000")
+    return REMOTE.sub(lambda m: m.group(0) if (float(m.group(1)), float(m.group(2))) == (1, 0)
+                      else f'<base-parameters remote-max="{hi}" remote-min="{lo}"/>', block)
 
 
 def template_name(block: str) -> str | None:

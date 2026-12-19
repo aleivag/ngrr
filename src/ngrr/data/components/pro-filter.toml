@@ -22,7 +22,7 @@ xml = '''
               <base-parameters remote-max="1.000000" remote-min="0.000000"/>
             </parameter>
             <parameter id="g" name="Res" value="0.314594">
-              <base-parameters remote-max="0.577236" remote-min="0.000000"/>
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
             </parameter>
             <parameter id="s" name="Slope" value="0.745000">
               <base-parameters remote-max="1.000000" remote-min="0.000000"/>

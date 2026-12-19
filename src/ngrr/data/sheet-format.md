@@ -96,6 +96,93 @@ Other top-level keys are kept and ignored by ngrr, so collections can add their 
 | `params` | Table of parameter name = value |
 | `note` | Free text, ignored by the builder |
 
+A `Container` also takes the keys in the next section.
+
+## Containers
+
+A **Container** groups components so they can be switched on and off, and tweaked,
+as one unit in Guitar Rig: for example a solo section inside an otherwise clean rack.
+The components it holds are written as `[[preset.component.component]]` tables, in
+signal order, with the same keys and values as top-level components. Its *macros*
+(up to 16 knobs or buttons on the container) can each move parameters of the
+components inside it.
+
+```toml
+[[preset.component]]
+type    = "Container"
+name    = "Solo"                   # shown as the container's setup name
+enabled = false                    # the container's own power switch
+
+  [[preset.component.component]]
+  type   = "Big Fuzz"
+  params = { Tone = "42%", Volume = "35%" }
+
+  [[preset.component.component]]
+  type    = "Phaser Nine"
+  enabled = true
+  params  = { Rate = "20%" }
+
+  [[preset.component.macro]]       # optional: macro controls
+  name   = "Fuzz"
+  type   = "button"
+  value  = "on"
+  target = [ { component = "Big Fuzz", param = "On/Off" } ]
+
+  [[preset.component.macro]]
+  name   = "Gain"
+  value  = "70%"
+  target = [
+    { component = "Big Fuzz", param = "Sustain", min = "35%", max = "85%" },
+  ]
+```
+
+Container keys (besides `type` and `enabled`):
+
+| Key | Meaning |
+|---|---|
+| `name` | Label for the container (stored as its setup name in Guitar Rig) |
+| `component` | **Required.** The components inside, as `[[preset.component.component]]` entries |
+| `macro` | Macro controls, as `[[preset.component.macro]]` entries |
+| `collapsed` | `true` to show the container folded in the rack |
+| `macro_slots` | How many macro controls Guitar Rig shows: 4, 8 or 16 (default: enough for the macros) |
+
+`[[preset.component.macro]]`:
+
+| Key | Meaning |
+|---|---|
+| `name` | Label on the control (default `"Control N"`) |
+| `type` | `"knob"` (default) or `"button"` |
+| `value` | Knob position, or button `"on"`/`"off"` (default: knob 50%, button on) |
+| `slot` | 1..16 (default: the next free slot) |
+| `target` | The parameters it moves: a list of tables, below. May be empty |
+
+A target is `{ component = "...", param = "...", min = ..., max = ... }`:
+
+| Key | Meaning |
+|---|---|
+| `component` | A component in the container, by its `type` |
+| `instance` | Which one, when the container holds several of that type (default 1) |
+| `param` | Parameter name (or `"On/Off"`) |
+| `min`, `max` | Where the parameter goes with the macro at its minimum and maximum, as knob positions (default 0 and 1; `min` may be above `max` to invert) |
+| `enabled` | `false` to keep the assignment but switch it off |
+
+**A macro sets the parameters it moves.** Leave those parameters out of the
+component's `params`: ngrr writes `min + value × (max − min)`, so the knob and the
+parameter agree. A value you do write wins. ngrr can only compute this for On/Off
+and ordinary knobs; selectors keep the value you give.
+
+Containers can't hold other containers or split-rack parts, and modifiers inside
+a container (an LFO moving a knob) can't be wired from a sheet.
+
+### Whole-song presets
+
+`ngrr build --song song.toml` also writes `<title> (all parts).ngrr`: every preset
+of the sheet in its own Container, named after the preset, with only the first
+one switched on. Switch containers to move between parts of the song without
+loading another preset. `--song-only` writes just that file. `fixed` values are
+kept where every preset agrees. Presets that already use a Container can't be
+wrapped this way.
+
 ## Values
 
 Parameters are stored by Guitar Rig as **knob positions** or **switches**.
@@ -118,6 +205,13 @@ set directly. Pick a position and fine-tune by ear in Guitar Rig.
 **Parameters you leave out** keep the value from the preset the component was
 learned from (or from the `template`), not necessarily Guitar Rig's factory
 default. Set every parameter that matters for the sound.
+
+## Exporting
+
+`ngrr export preset.ngrr` writes the same format back, Containers and macros included,
+listing only parameters that differ from what a build would write. Anything a
+sheet can't express (split racks, modifier wiring inside a container ...) is
+reported as a warning and in the component's `note`.
 
 ## Legacy JSON
 

@@ -20,6 +20,23 @@ class RackUnit:
     template: str | None
     params: dict[str, int | float]          # every top-level parameter except On/Off
     nested: list[str] = field(default_factory=list)
+    block: str = field(default="", repr=False)       # the component's XML, for export
+
+    @classmethod
+    def from_block(cls, blk: str) -> "RackUnit":
+        _id, name, _u = comp_header(blk)
+        ps = params_of(blk)
+        pwr = next((p for p in ps if p["id"] == "Pwr"), None)
+        tpl = template_name(blk)
+        return cls(type=name,
+                   enabled=(pwr["value"] == "1") if pwr else None,
+                   template=tpl if tpl and tpl != "INIT" else None,
+                   params={p["name"]: to_python(p["value"]) for p in ps if p["id"] != "Pwr"},
+                   nested=[comp_header(blk[a:b])[1] for a, b in nested_blocks(blk)],
+                   block=blk)
+
+    def children(self) -> list["RackUnit"]:
+        return [RackUnit.from_block(self.block[a:b]) for a, b in nested_blocks(self.block)]
 
 
 class Preset:
@@ -48,19 +65,7 @@ class Preset:
         return re.findall(r"<component>(.*?)</component>", self.header)
 
     def units(self) -> list[RackUnit]:
-        out = []
-        for blk in self.rack():
-            _id, name, _u = comp_header(blk)
-            ps = params_of(blk)
-            pwr = next((p for p in ps if p["id"] == "Pwr"), None)
-            tpl = template_name(blk)
-            out.append(RackUnit(
-                type=name,
-                enabled=(pwr["value"] == "1") if pwr else None,
-                template=tpl if tpl and tpl != "INIT" else None,
-                params={p["name"]: to_python(p["value"]) for p in ps if p["id"] != "Pwr"},
-                nested=[comp_header(blk[a:b])[1] for a, b in nested_blocks(blk)]))
-        return out
+        return [RackUnit.from_block(blk) for blk in self.rack()]
 
     def fixed(self, name: str = "Rack") -> dict[str, int | float]:
         s, e = fixed_block(self.main, name)

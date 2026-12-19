@@ -44,7 +44,7 @@ xml = '''
               <base-parameters remote-max="1.000000" remote-min="0.000000"/>
             </parameter>
             <parameter id="effectsSelector" name="Effect Selector" value="0">
-              <base-parameters remote-max="0.112500" remote-min="0.595000"/>
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
             </parameter>
             <parameter id="tempoSync" name="Tempo Sync" value="0">
               <base-parameters remote-max="1.000000" remote-min="0.000000"/>

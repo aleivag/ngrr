@@ -20,7 +20,7 @@ xml = '''
               <base-parameters remote-max="1.000000" remote-min="0.000000"/>
             </parameter>
             <parameter id="W1" name="Mix" value="0.000000">
-              <base-parameters remote-max="0.750000" remote-min="0.000000"/>
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
             </parameter>
             <parameter id="D3" name="Decay" value="0.664430">
               <base-parameters remote-max="1.000000" remote-min="0.000000"/>

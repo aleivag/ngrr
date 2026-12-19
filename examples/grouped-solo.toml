@@ -1,0 +1,64 @@
+# ngrr sheet. Build with:  ngrr build grouped-solo.toml
+# A clean rhythm rig with the solo sound grouped in a Container: one switch
+# in Guitar Rig (the container's power button) brings in the whole solo section.
+title      = "Clean Rhythm, Grouped Solo"
+author     = "aleivag"
+guitar_rig = "7"
+tags       = ["example", "container", "fuzz", "phaser"]
+description = '''
+An example of a **Container**: the solo effects (Big Fuzz into Phaser Nine) sit in
+a container called *Solo* in front of a clean Twang Reverb, so they can be switched
+on and off, and tweaked, as one unit.
+
+The container has three macro controls:
+
+- **Fuzz**: a button that switches the Big Fuzz on and off, for a phased clean solo.
+- **Gain**: Big Fuzz sustain, from a light 35% to a saturated 85%.
+- **Phase**: how much phaser, kept between a subtle 15% and a deep 60%.
+
+The container starts switched off: play the rhythm part clean and switch on
+*Solo* for the lead.
+'''
+
+[[preset]]
+name = "Rhythm + Solo"
+part = "Whole song"
+
+[[preset.component]]
+type    = "Container"
+name    = "Solo"
+enabled = false                    # off for the rhythm part; switch it on for the solo
+
+  [[preset.component.component]]   # components inside the container, in signal order
+  type   = "Big Fuzz"
+  params = { Tone = "42%", Volume = "35%" }   # Sustain and On/Off come from the macros
+
+  [[preset.component.component]]
+  type    = "Phaser Nine"
+  enabled = true
+  params  = { Rate = "20%", Depth = "45%" }
+
+  [[preset.component.macro]]
+  name   = "Fuzz"
+  type   = "button"
+  value  = "on"
+  target = [ { component = "Big Fuzz", param = "On/Off" } ]
+
+  [[preset.component.macro]]
+  name   = "Gain"
+  value  = "70%"                   # Sustain = 35% + 70% of the way to 85% = 70%
+  target = [ { component = "Big Fuzz", param = "Sustain", min = "35%", max = "85%" } ]
+
+  [[preset.component.macro]]
+  name   = "Phase"
+  value  = "50%"
+  target = [ { component = "Phaser Nine", param = "Mix", min = "15%", max = "60%" } ]
+
+[[preset.component]]
+type    = "Twang Reverb"
+enabled = true
+params  = { Volume = "45%", Bass = "40%", Mid = "55%", Treble = "60%", "Reverb On" = 1, "Reverb Volume" = "20%" }
+
+[[preset.component]]
+type   = "Matched Cabinet Pro"
+params = { Cabinet = 13, Volume = "55%", "X-Fade" = "20%" }   # 13 = the cab matched to the Twang Reverb

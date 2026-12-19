@@ -24,7 +24,7 @@ xml = '''
               <base-parameters remote-max="1.000000" remote-min="0.000000"/>
             </parameter>
             <parameter id="P1" name="Overdrive" value="0.716087">
-              <base-parameters remote-max="1.000000" remote-min="0.826087"/>
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
             </parameter>
             <parameter id="O2" name="Channel" value="1">
               <base-parameters remote-max="1.000000" remote-min="0.000000"/>
