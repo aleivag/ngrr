@@ -87,6 +87,10 @@ In short:
 - `template` loads a factory setup from *your* library (`ngrr learn` collects them from your Guitar Rig
   presets; they aren't shipped with ngrr). Sheets meant for sharing should spell values out instead.
 - `[defaults.fixed.Rack]` sets master volume, limiter etc. for every preset in the sheet.
+- A `type = "Container"` component groups others (`[[preset.component.component]]`) with
+  optional macro knobs and buttons; see [examples/grouped-solo.toml](https://github.com/aleivag/ngrr/blob/main/examples/grouped-solo.toml).
+  `ngrr build --song` also writes one preset holding every part of the song, each in its own
+  Container.
 - JSON works too, including the single-preset JSON of the original `ngrr.py`.
 
 The view shows each unit with its knobs as bars, percentages and clock positions:
@@ -133,7 +137,8 @@ Learning from a folder of presets (for example Guitar Rig's factory library) pic
 component, the copy saved by the newest Guitar Rig version, reads components nested in
 containers and split racks, and collects every factory setup (`template`) it finds into your
 library. ngrr ships component definitions only; factory setups stay on your machine.
-Split-rack and container parts are recorded but can't be built from a sheet yet.
+A learned Container is stored as an empty shell (what it held is learned as separate
+components). Split-rack parts are recorded but can't be built from a sheet yet.
 
 Libraries are layered: bundled, then the user library, then `$NGRR_LIBRARY`, then `--library DIR`.
 
@@ -161,7 +166,13 @@ name. ngrr edits the XML text and recomputes every size field that encloses an e
   honours `SOURCE_DATE_EPOCH`, so rebuilding an unchanged sheet gives the same file.
   Use `--random-ids` for random ids.
 - **No real-world units.** The file stores knob positions, not milliseconds or decibels.
-- **Containers and split racks** in a preset are read but can't be edited through a sheet.
+- **Containers** can be built and exported, with their macros (knobs and buttons that
+  move parameters of the components inside). Not supported: containers inside containers,
+  split racks (top-level or inside a container), and modifiers wired to parameters inside
+  a container; `ngrr export` reports these instead of dropping them silently. Macro
+  slots are written the way Guitar Rig 7 writes them, so older presets' slot format
+  flags (`togglemode`, `version`) aren't kept, and unused unnamed knobs aren't exported.
+- **Split racks** in a preset are read but can't be built from a sheet.
 - Parameters you leave out keep the value of the preset the component was learned from,
   not necessarily Guitar Rig's factory default.
 - Not affiliated with Native Instruments. The format was worked out from saved presets.

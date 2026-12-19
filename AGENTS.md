@@ -7,6 +7,7 @@ read `plugin/skills/guitar-rig-preset/SKILL.md` instead.
 
 - `src/ngrr/container.py`: binary container (size fields, rebuild). Touch with care.
 - `src/ngrr/xmlutil.py`: text-level XML edits that keep Guitar Rig's exact formatting.
+- `src/ngrr/combinator.py`: the Container component's XML (nested components, macros).
 - `src/ngrr/preset.py`: reading presets. `builder.py`: building. `export.py`: preset -> sheet.
 - `src/ngrr/sheet.py`: the sheet schema and validation. `values.py`: knob/switch values.
 - `src/ngrr/library.py`: layered component library. `data/components/*.toml`, `data/base.ngrr`.

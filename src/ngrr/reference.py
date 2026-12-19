@@ -4,6 +4,7 @@ from __future__ import annotations
 import importlib.resources
 
 from .library import Component, Library
+from .sheet import is_container
 from .values import is_switch
 
 DATA = importlib.resources.files("ngrr") / "data"
@@ -23,6 +24,11 @@ def component_markdown(c: Component, level: int = 2) -> str:
         out += [c.description, ""]
     if c.variants:
         out += ["Setups in your library (`template = \"...\"`, local only): " + ", ".join(f"`{v}`" for v in sorted(c.variants)), ""]
+    if is_container(c.name):
+        out += ["Holds other components: write them as `[[preset.component.component]]` tables. "
+                "Its parameters are On/Off (`enabled`) and the 16 macro values, which are set "
+                "with `[[preset.component.macro]]` (see the sheet format), so none are listed here.", ""]
+        return "\n".join(out)
     if c.nested:
         out += ["Contains nested components; only its top-level parameters can be set.", ""]
     out += ["| Parameter | Kind | Baseline |", "|---|---|---|"]
@@ -64,6 +70,8 @@ Rules:
   modulation -> delay -> reverb.
 - Every amp needs a cabinet after it: Matched Cabinet Pro with `Cabinet` set to the number its notes list for that amp.
 - Write every value explicitly; don't use `template` in sheets meant for sharing.
+- Optional: effects that are switched in together (a solo section, say) can be grouped in a
+  Container, with macro buttons/knobs for the controls a player reaches for.
 - Knobs are positions, not units: 0..1, "NN%" or clock positions like "2:00".
 - Use `description` (Markdown) to explain the gear the original guitarist used, how the
   preset approximates it, which guitar/pickup to use and what to tweak by ear.

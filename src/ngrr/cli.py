@@ -5,14 +5,15 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import __version__
-from .builder import build_sheet, safe_filename, write_presets
+from . import __version__, combinator
+from .builder import build, build_sheet, safe_filename, song_def, write_presets
 from .export import dumps_json, dumps_toml, presets_to_sheet
 from .library import Library, user_dir
 from .preset import Preset
 from .reference import component_markdown, components_markdown, format_guide, prompt
-from .sheet import SheetError, load_sheet
+from .sheet import SheetError, is_container, load_sheet
 from .values import is_switch
+from .xmlutil import params_of
 
 DESCRIPTION = """\
 Build Native Instruments Guitar Rig 7 presets (.ngrr) from text.
@@ -105,7 +106,11 @@ def _is_preset_file(path: str) -> bool:
 def _chain(units) -> str:
     parts = []
     for u in units:
-        parts.append(u.type + ("" if u.enabled in (True, None) else " (off)"))
+        label = u.type
+        if is_container(u.type):
+            name = combinator.read(u.block).name
+            label += (f" {name!r}" if name else "") + " [" + _chain(u.children()) + "]"
+        parts.append(label + ("" if u.enabled in (True, None) else " (off)"))
     return " -> ".join(parts) or "(empty)"
 
 
@@ -115,7 +120,13 @@ def cmd_build(args):
     lib = _lib(args)
     for f in args.files:
         sheet = load_sheet(f)
-        results = build_sheet(sheet, lib, only=args.preset, deterministic=not args.random_ids)
+        results = [] if args.song_only else build_sheet(sheet, lib, only=args.preset,
+                                                            deterministic=not args.random_ids)
+        if args.song or args.song_only:
+            song, warnings = song_def(sheet)
+            for w in warnings:
+                print(f"warning: {w}", file=sys.stderr)
+            results.append((song, build(song, lib, deterministic=not args.random_ids)))
         out = Path(args.output) if args.output else Path(f).resolve().parent
         if out.suffix.lower() == ".ngrr":
             if len(results) != 1 or len(args.files) != 1:
@@ -159,7 +170,11 @@ def cmd_export(args):
     meta = {k: getattr(args, k) for k in ("title", "artist", "album", "guitarist")}
     if args.year:
         meta["year"] = args.year
-    sheet = presets_to_sheet(presets, lib, full=args.all_params, meta=meta, percent=not args.raw)
+    issues: list[str] = []
+    sheet = presets_to_sheet(presets, lib, full=args.all_params, meta=meta, percent=not args.raw,
+                             issues=issues)
+    for i in issues:
+        print(f"warning: not exported: {i}", file=sys.stderr)
     names = ", ".join(Path(f).name for f in args.files)
     use_json = args.json or (args.output and args.output.lower().endswith(".json"))
     text = dumps_json(sheet) if use_json else dumps_toml(
@@ -191,13 +206,34 @@ def cmd_info(args):
         _print_units(p.units(), None)
 
 
-def _print_units(units, rack):
+def _target_label(kids, index, t) -> str:
+    at = index.get((t.component_id, t.number))
+    if at is None:
+        return "?"
+    names = {q["id"]: q["name"] for q in params_of(kids[at].block)}
+    return f"{kids[at].type} {names.get(t.param, t.param)}"
+
+
+def _print_units(units, rack, pad: str = ""):
     for i, u in enumerate(units, 1):
         state = {True: "on ", False: "off", None: "   "}[u.enabled]
         tpl = f"  [{u.template}]" if u.template else ""
-        print(f"  {i:2}. {state} {u.type}{tpl}")
+        if is_container(u.type):
+            info = combinator.read(u.block)
+            print(f"{pad}  {i:2}. {state} Container" + (f" {info.name!r}" if info.name else ""))
+            kids = u.children()
+            index = info.child_index()
+            for m in info.macros:
+                if not (m.targets or not m.default_name or m.button):
+                    continue
+                val = ("on" if m.value >= 0.5 else "off") if m.button else f"{m.value:.3f}"
+                to = ", ".join(_target_label(kids, index, t) for t in m.targets)
+                print(f"{pad}         macro {m.slot}: {m.name} = {val}" + (f" -> {to}" if to else ""))
+            _print_units(kids, None, pad + "       ")
+            continue
+        print(f"{pad}  {i:2}. {state} {u.type}{tpl}")
         for k, v in u.params.items():
-            print(f"         {k:<22} {v if isinstance(v, int) else f'{v:.3f}'}")
+            print(f"{pad}         {k:<22} {v if isinstance(v, int) else f'{v:.3f}'}")
     if rack:
         print("  Rack: " + ", ".join(f"{k}={v}" for k, v in rack.items()))
 
@@ -265,7 +301,7 @@ def cmd_learn(args):
     new = sorted(set(lib.components) - before)
     routing = [n for n in new if lib.components[n].routing]
     print(f"read {rep.files} presets ({len(rep.failed)} unreadable): {len(new)} new components"
-          + (f" ({len(routing)} split/container parts)" if routing else "")
+          + (f" ({len(routing)} split rack parts)" if routing else "")
           + f", {sum(a for _, a in rep.updated)} new setups for known components")
     if lib.base is None:
         print("note: no empty preset learned yet; 'build' needs one (save an empty rack and learn it)")
@@ -304,6 +340,9 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("files", nargs="+", metavar="SHEET")
     p.add_argument("-o", "--output", help="output directory (default: next to the sheet) or FILE.ngrr")
     p.add_argument("-p", "--preset", action="append", help="only build this preset (repeatable)")
+    p.add_argument("--song", action="store_true",
+                   help="also build one preset with every part in its own Container (first part on)")
+    p.add_argument("--song-only", action="store_true", help="build only that whole-song preset")
     p.add_argument("--random-ids", action="store_true",
                    help="random internal ids instead of ids derived from the definition")
     p.set_defaults(fn=cmd_build)

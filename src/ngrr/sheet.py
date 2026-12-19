@@ -22,6 +22,62 @@ META_KEYS = ("title", "artist", "album", "year", "guitarist", "genre", "tags",
              "author", "description", "links", "guitar_rig")
 PRESET_KEYS = {"name", "part", "description", "tags", "fixed", "component", "components"}
 COMPONENT_KEYS = {"type", "enabled", "template", "params", "note"}
+CONTAINER_KEYS = {"name", "component", "components", "macro", "macros", "collapsed", "macro_slots"}
+MACRO_KEYS = {"name", "type", "value", "slot", "target", "targets"}
+TARGET_KEYS = {"component", "instance", "param", "min", "max", "enabled"}
+MACRO_TYPES = ("knob", "button")
+
+
+def is_container(type_: str) -> bool:
+    """Is this the Guitar Rig Container (the only component that holds others)?"""
+    return "".join(ch for ch in str(type_).lower() if ch.isalnum()) == "container"
+
+
+@dataclass
+class TargetDef:
+    """One parameter a container macro moves."""
+    component: str                  # nested component type, as in its 'type'
+    param: str                      # parameter name or id
+    instance: int = 1               # which one, when the container holds several of that type
+    min: object = 0.0               # macro at its minimum puts the parameter here (0..1, "45%" ...)
+    max: object = 1.0
+    enabled: bool = True
+
+    def as_dict(self) -> dict:
+        d: dict = {"component": self.component}
+        if self.instance != 1:
+            d["instance"] = self.instance
+        d["param"] = self.param
+        if self.min not in (0, 0.0, "0%"):
+            d["min"] = self.min
+        if self.max not in (1, 1.0, "100%"):
+            d["max"] = self.max
+        if not self.enabled:
+            d["enabled"] = False
+        return d
+
+
+@dataclass
+class MacroDef:
+    """One of a container's 16 macro controls."""
+    name: str = ""
+    type: str = "knob"              # "knob" or "button"
+    value: object = None            # knob position or button state; None = knob 50%, button on
+    slot: int | None = None         # 1..16; default: the next free slot
+    targets: list[TargetDef] = field(default_factory=list)
+
+    def as_dict(self) -> dict:
+        d: dict = {}
+        if self.name:
+            d["name"] = self.name
+        if self.type != "knob":
+            d["type"] = self.type
+        if self.value is not None:
+            d["value"] = self.value
+        if self.slot is not None:
+            d["slot"] = self.slot
+        d["target"] = [t.as_dict() for t in self.targets]
+        return d
 
 
 @dataclass
@@ -31,17 +87,33 @@ class ComponentDef:
     template: str | None = None
     params: dict = field(default_factory=dict)
     note: str = ""
+    # Container only
+    name: str = ""
+    components: list["ComponentDef"] = field(default_factory=list)
+    macros: list[MacroDef] = field(default_factory=list)
+    collapsed: bool | None = None
+    macro_slots: int | None = None
 
     def as_dict(self) -> dict:
         d: dict = {"type": self.type}
+        if self.name:
+            d["name"] = self.name
         if self.enabled is not None:
             d["enabled"] = self.enabled
         if self.template:
             d["template"] = self.template
+        if self.collapsed is not None:
+            d["collapsed"] = self.collapsed
+        if self.macro_slots is not None:
+            d["macro_slots"] = self.macro_slots
         if self.params:
             d["params"] = dict(self.params)
         if self.note:
             d["note"] = self.note
+        if self.components:
+            d["component"] = [c.as_dict() for c in self.components]
+        if self.macros:
+            d["macro"] = [m.as_dict() for m in self.macros]
         return d
 
 
@@ -112,20 +184,107 @@ def _merge_fixed(base: dict, over: dict) -> dict:
     return out
 
 
-def _component(d, where: str) -> ComponentDef:
+def _list(d: dict, one: str, many: str, where: str) -> list:
+    if one in d and many in d:
+        raise SheetError(f"{where}: use either '{one}' or '{many}', not both")
+    v = d.get(one, d.get(many, []))
+    if isinstance(v, dict):
+        v = [v]
+    if not isinstance(v, list):
+        raise SheetError(f"{where}: '{one}' must be an array of tables")
+    return v
+
+
+def _target(d, where: str) -> TargetDef:
+    if not isinstance(d, dict):
+        raise SheetError(f"{where}: expected a table like {{ component = \"Big Fuzz\", param = \"Volume\" }}")
+    _unknown(d, TARGET_KEYS, where)
+    for k in ("component", "param"):
+        if not isinstance(d.get(k), str) or not d[k].strip():
+            raise SheetError(f"{where}: missing '{k}'")
+    inst = d.get("instance", 1)
+    if isinstance(inst, bool) or not isinstance(inst, int) or inst < 1:
+        raise SheetError(f"{where}: 'instance' must be 1, 2, ... (which {d['component']} in the container)")
+    en = d.get("enabled", True)
+    if not isinstance(en, bool):
+        raise SheetError(f"{where}: 'enabled' must be true or false")
+    return TargetDef(component=d["component"], param=d["param"], instance=inst,
+                     min=d.get("min", 0.0), max=d.get("max", 1.0), enabled=en)
+
+
+def _macro(d, where: str) -> MacroDef:
+    if not isinstance(d, dict):
+        raise SheetError(f"{where}: expected a table")
+    _unknown(d, MACRO_KEYS, where)
+    kind = d.get("type", "knob")
+    if kind not in MACRO_TYPES:
+        raise SheetError(f"{where}: 'type' must be \"knob\" or \"button\", got {kind!r}")
+    slot = d.get("slot")
+    if slot is not None and (isinstance(slot, bool) or not isinstance(slot, int) or not 1 <= slot <= 16):
+        raise SheetError(f"{where}: 'slot' must be 1..16")
+    name = d.get("name", "")
+    if not isinstance(name, str):
+        raise SheetError(f"{where}: 'name' must be text")
+    targets = _list(d, "target", "targets", where)
+    return MacroDef(name=name, type=kind, value=d.get("value"), slot=slot,
+                    targets=[_target(t, f"{where} / target #{i + 1}") for i, t in enumerate(targets)])
+
+
+def _component(d, where: str, depth: int = 0) -> ComponentDef:
     if not isinstance(d, dict):
         raise SheetError(f"{where}: expected a table with a 'type', got {d!r}")
-    _unknown(d, COMPONENT_KEYS, where)
     if not d.get("type"):
+        _unknown(d, COMPONENT_KEYS | CONTAINER_KEYS, where)     # suggests 'type' for typos
         raise SheetError(f"{where}: missing 'type' (the Guitar Rig component name)")
+    container = is_container(d["type"])
+    if not container:
+        extra = sorted(k for k in d if k in CONTAINER_KEYS)
+        if extra:
+            raise SheetError(f"{where}: {', '.join(repr(k) for k in extra)} only make sense on a "
+                             f"Container; {d['type']!r} can't hold other components")
+    _unknown(d, COMPONENT_KEYS | (CONTAINER_KEYS if container else set()), where)
     params = d.get("params", {})
     if not isinstance(params, dict):
         raise SheetError(f"{where}: 'params' must be a table of parameter = value")
     enabled = d.get("enabled")
     if enabled is not None and not isinstance(enabled, bool):
         raise SheetError(f"{where}: 'enabled' must be true or false")
-    return ComponentDef(type=d["type"], enabled=enabled, template=d.get("template"),
-                        params=dict(params), note=d.get("note", ""))
+    if not container:
+        return ComponentDef(type=d["type"], enabled=enabled, template=d.get("template"),
+                            params=dict(params), note=d.get("note", ""))
+    if depth:
+        raise SheetError(f"{where}: a Container can't hold another Container "
+                         "(Guitar Rig's own presets never nest them; put the components side by side)")
+    kids = _list(d, "component", "components", where)
+    if not kids:
+        raise SheetError(f"{where}: a Container needs at least one [[preset.component.component]]")
+    for k in ("collapsed",):
+        if k in d and not isinstance(d[k], bool):
+            raise SheetError(f"{where}: '{k}' must be true or false")
+    shown = d.get("macro_slots")
+    if shown is not None and shown not in (4, 8, 16):
+        raise SheetError(f"{where}: 'macro_slots' (how many macro knobs Guitar Rig shows) must be 4, 8 or 16")
+    name = d.get("name", "")
+    if not isinstance(name, str):
+        raise SheetError(f"{where}: 'name' must be text")
+    comp = ComponentDef(
+        type=d["type"], enabled=enabled, template=d.get("template"), params=dict(params),
+        note=d.get("note", ""), name=name.strip(), collapsed=d.get("collapsed"), macro_slots=shown,
+        components=[_component(c, f"{where} / component #{i + 1}", depth + 1) for i, c in enumerate(kids)],
+        macros=[_macro(m, f"{where} / macro #{i + 1}")
+                for i, m in enumerate(_list(d, "macro", "macros", where))])
+    _check_macros(comp, where)
+    return comp
+
+
+def _check_macros(comp: ComponentDef, where: str) -> None:
+    """Slot checks; target references are resolved by the builder (it knows the library)."""
+    taken = [m.slot for m in comp.macros if m.slot is not None]
+    dupes = sorted({s for s in taken if taken.count(s) > 1})
+    if dupes:
+        raise SheetError(f"{where}: macro slot {dupes[0]} is used twice")
+    if len(comp.macros) > 16:
+        raise SheetError(f"{where}: a Container has 16 macro slots, got {len(comp.macros)} macros")
 
 
 def _preset(d, where: str, default_fixed: dict) -> PresetDef:

@@ -23,7 +23,7 @@ xml = '''
               <base-parameters remote-max="1.000000" remote-min="0.000000"/>
             </parameter>
             <parameter id="XFade" name="X-Fade" value="0.695000">
-              <base-parameters remote-max="0.547500" remote-min="0.695000"/>
+              <base-parameters remote-max="1.000000" remote-min="0.000000"/>
             </parameter>
             <parameter id="DM" name="Dual Mono" value="0">
               <base-parameters remote-max="1.000000" remote-min="0.000000"/>

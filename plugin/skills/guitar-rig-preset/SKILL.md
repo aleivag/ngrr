@@ -48,7 +48,12 @@ Each component has a category and, for amps and pedals, the real gear it's model
 5. Values are knob positions, not units: `0.45`, `"45%"` or `"2:00"` (7:00 = min,
    12:00 = half, 5:00 = max). Switches take whole numbers. Set every parameter that
    matters; omitted ones fall back to a baseline that may not suit the song.
-6. Fill in `title`, `artist`, `album`, `year`, `guitarist`, `genre`, `tags`, and write
+6. Optional: group effects that are switched in together (a solo section, say) in a
+   `type = "Container"` with its own `[[preset.component.component]]` entries, and give it
+   macro knobs/buttons (`[[preset.component.macro]]`) for what a player reaches for.
+   Leave macro-driven parameters out of `params`; the macro sets them. See "Containers" in
+   `ngrr docs format`. Containers can't be nested.
+7. Fill in `title`, `artist`, `album`, `year`, `guitarist`, `genre`, `tags`, and write
    a Markdown `description`: the original gear, how the presets approximate it, which
    guitar/pickup to use, what to tweak by ear (e.g. delay time to the song's tempo).
 
@@ -57,6 +62,7 @@ Each component has a category and, for amps and pedals, the real gear it's model
 ```bash
 ngrr check song.toml      # fix every error; messages suggest the closest valid names
 ngrr build song.toml      # one .ngrr per preset, next to the sheet (or -o DIR)
+ngrr build --song song.toml   # plus one preset with every part in its own Container
 ngrr info song.toml       # resolved rack, all values
 ```
 
@@ -84,6 +90,7 @@ Confirm with the user before forking, pushing or opening the PR.
 
 - **Explain a preset:** `ngrr info file.ngrr`
 - **Preset -> sheet:** `ngrr export a.ngrr b.ngrr --title "..." --artist "..." -o song.toml`
-  (lists only parameters that differ from the baseline; `--all-params` for everything)
+  (lists only parameters that differ from the baseline; `--all-params` for everything).
+  Containers and macros are exported; warnings list what a sheet can't express.
 - **Missing component:** ngrr learns components from presets saved in Guitar Rig. Ask the
   user to put the component in a rack, save the preset, and run `ngrr learn that.ngrr`.

@@ -1,6 +1,7 @@
 from conftest import LEGACY
 from ngrr import Library, Preset, build_sheet, parse_sheet
 from ngrr.library import Component, user_dir
+from ngrr.xmlutil import reset_remotes
 
 
 def test_builtin_matches_legacy_json():
@@ -10,7 +11,8 @@ def test_builtin_matches_legacy_json():
     assert legacy.base == builtin.base
     assert set(legacy.components) <= set(builtin.components)
     for name, c in legacy.components.items():
-        assert builtin.components[name].xml == c.xml
+        # same blocks, minus remote ranges left over from macros/LFOs in the source presets
+        assert builtin.components[name].xml == reset_remotes(c.xml)
 
 
 def test_builtin_has_no_factory_setups_and_all_categorized():

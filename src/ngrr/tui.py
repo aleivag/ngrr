@@ -16,8 +16,10 @@ from .builder import build_sheet, write_presets
 from .export import preset_to_def
 from .library import Library
 from .preset import Preset, RackUnit
-from .sheet import load_sheet
+from . import combinator
+from .sheet import is_container, load_sheet
 from .values import knob_to_clock
+from .xmlutil import params_of
 
 CATEGORY_COLORS = {
     "Amplifiers": "#e06c4f",
@@ -36,7 +38,7 @@ class ViewPreset:
     part: str = ""
     description: str = ""
     units: list[RackUnit] = field(default_factory=list)
-    explicit: list[set[str]] = field(default_factory=list)   # lower-cased params set by the sheet
+    defs: list = field(default_factory=list)      # ComponentDefs: which params the sheet sets
     rack: dict = field(default_factory=dict)
 
 
@@ -50,8 +52,7 @@ def load_view(path: Path, lib: Library) -> ViewDoc:
     if path.suffix.lower() == ".ngrr":
         p = Preset.load(path)
         d = preset_to_def(p, lib, percent=False)
-        vp = ViewPreset(name=p.name, units=p.units(),
-                        explicit=[{k.lower() for k in c.params} for c in d.components],
+        vp = ViewPreset(name=p.name, units=p.units(), defs=d.components,
                         rack=p.fixed("Rack"))
         return ViewDoc(meta={"title": p.name, "source": str(path)}, presets=[vp])
     sheet = load_sheet(path)
@@ -60,7 +61,7 @@ def load_view(path: Path, lib: Library) -> ViewDoc:
         built = Preset(data)
         out.append(ViewPreset(name=pdef.name, part=pdef.part, description=pdef.description,
                               units=built.units(),
-                              explicit=[{k.lower() for k in c.params} for c in pdef.components],
+                              defs=pdef.components,
                               rack=built.fixed("Rack")))
     return ViewDoc(meta=dict(sheet.meta), presets=out)
 
@@ -235,25 +236,67 @@ class PresetViewer(App):
         box = self.query_one("#units", Vertical)
         await box.remove_children()
         widgets = []
-        for i, u in enumerate(p.units):
-            comp = self.lib.components.get(u.type)
-            cat = comp.category if comp else ""
-            color = CATEGORY_COLORS.get(cat, "white")
-            explicit = p.explicit[i] if i < len(p.explicit) else set()
-            w = Unit(unit_table(u, explicit, color, self.show_all))
-            state = {True: "● ON", False: "○ OFF", None: ""}[u.enabled]
-            w.border_title = f"[b]{u.type}[/]" + (f" [dim]· {u.template}[/]" if u.template else "")
-            w.border_subtitle = f"{cat}  {state}".strip()
-            w.styles.border = ("round", color)
-            if u.enabled is False:
-                w.add_class("off")
-            widgets.append(w)
+        self._unit_widgets(p.units, p.defs, widgets, "", False)
         if p.rack:
             rk = Unit(Text("  ".join(f"{k}: {v:.2f}" if isinstance(v, float) else f"{k}: {v}"
                                      for k, v in p.rack.items()), style="grey62"))
             rk.border_title = "Rack (master)"
             widgets.append(rk)
         await box.mount_all(widgets)
+
+
+    def _unit_widgets(self, units, defs, widgets, inside: str, off: bool) -> None:
+        for i, u in enumerate(units):
+            d = defs[i] if i < len(defs) else None
+            comp = self.lib.components.get(u.type)
+            cat = comp.category if comp else ""
+            color = CATEGORY_COLORS.get(cat, "white")
+            state = {True: "● ON", False: "○ OFF", None: ""}[u.enabled]
+            if is_container(u.type):
+                info = combinator.read(u.block)
+                w = Unit(macro_table(u, info, color))
+                w.border_title = "[b]Container[/]" + (f" [dim]· {info.name}[/]" if info.name else "")
+            else:
+                explicit = {k.lower() for k in d.params} if d else set()
+                w = Unit(unit_table(u, explicit, color, self.show_all))
+                w.border_title = (f"[dim]{inside} ›[/] " if inside else "") + f"[b]{u.type}[/]" \
+                    + (f" [dim]· {u.template}[/]" if u.template else "")
+            w.border_subtitle = f"{cat}  {state}".strip()
+            w.styles.border = ("round", color)
+            if inside:
+                w.styles.margin = (0, 0, 1, 4)
+            if u.enabled is False or off:
+                w.add_class("off")
+            widgets.append(w)
+            if is_container(u.type):
+                self._unit_widgets(u.children(), d.components if d else [], widgets,
+                                   info.name or "Container", off or u.enabled is False)
+
+
+def macro_table(u: RackUnit, info, color: str) -> Table | Text:
+    kids = u.children()
+    index = info.child_index()
+    grid = Table.grid(padding=(0, 1))
+    grid.add_column(min_width=18)
+    grid.add_column()
+    grid.add_column(style="grey62")
+    for m in info.macros:
+        if not (m.targets or not m.default_name or m.button):
+            continue
+        if m.button:
+            val = Text("● on" if m.value >= 0.5 else "○ off", style=color if m.value >= 0.5 else "grey50")
+        else:
+            val = knob_bar(m.value, width=12, color=color)
+        to = []
+        for t in m.targets:
+            at = index.get((t.component_id, t.number))
+            if at is not None:
+                names = {q["id"]: q["name"] for q in params_of(kids[at].block)}
+                to.append(f"{kids[at].type} {names.get(t.param, t.param)}")
+        grid.add_row(Text(m.name, style="bold"), val, "→ " + ", ".join(to) if to else "")
+    if not grid.rows:
+        return Text(f"{len(kids)} components, no macros", style="grey50 italic")
+    return grid
 
 
 def run(path, lib: Library, watch: bool = True) -> None:
